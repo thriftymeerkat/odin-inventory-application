@@ -19,6 +19,7 @@
   },
   "homepage": "https://github.com/thriftymeerkat/odin-inventory-application#readme",
   "dependencies": {
+    "dotenv": "^18.0.10",
     "ejs": "^7.0.2",
     "express": "^5.3.0",
     "express-validator": "^7.3.2",
