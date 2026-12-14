@@ -1,0 +1,27 @@
+{
+  "name": "odin-inventory-application",
+  "version": "1.0.0",
+  "description": "Inventory application project for the Odin Project integrating all of the concepts and tech stacks learned so far on the NodeJS curriculum including, Express, EJS, forms and data handling with Express Validation, and integrating a basic PostgreSQL database of items/categories with baisc database queries alongside CRUD features.",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thriftymeerkat/odin-inventory-application.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/thriftymeerkat/odin-inventory-application/issues"
+  },
+  "homepage": "https://github.com/thriftymeerkat/odin-inventory-application#readme",
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-validator": "^7.3.2",
+    "pg": "^8.23.1"
+  }
+}
