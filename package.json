@@ -4,7 +4,10 @@
   "description": "Inventory application project for the Odin Project integrating all of the concepts and tech stacks learned so far on the NodeJS curriculum including, Express, EJS, forms and data handling with Express Validation, and integrating a basic PostgreSQL database of items/categories with baisc database queries alongside CRUD features.",
   "main": "app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node app.js",
+    "dev": "node --watch app.js",
+    "populate": "node db/populatedb.js"
   },
   "repository": {
     "type": "git",
