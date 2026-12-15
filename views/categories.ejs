@@ -1,5 +1,9 @@
 <li>
-    <header class="category-header" aria-labelledby="category-<%= category.name %>">
-        <h2 id="category-<%= category.name %>" class="category"><%= category.name %></h2>
-    </header>
+    <a href="/category/<%= category.name.toLowerCase() %>"aria-label="open <%= category.name.toLowerCase() %> category">
+        <header aria-labelledby="category-<%= category.name.toLowerCase() %>">
+            <h2 id="category-<%= category.name.toLowerCase() %>">
+                <%= category.name %>
+            </h2>
+        </header>
+    </a>
 </li>
