@@ -1,16 +1,17 @@
 #! /usr/bin/env node
+
 require("dotenv").config();
 
 const { Client } = require("pg");
 
 const SQL = `
-  TRUNCATE TABLE
-      items,
-      condition,
-      promotion,
-      wrestler,
-      category
-  RESTART IDENTITY CASCADE;
+TRUNCATE TABLE
+    items,
+    condition,
+    promotion,
+    wrestler,
+    category
+RESTART IDENTITY CASCADE;
 
 INSERT INTO condition (name)
 VALUES
