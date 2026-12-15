@@ -1,8 +1,8 @@
-// routers/indexRouter.js
+// routes/indexRouter.js
 const { Router } = require("express");
-const dbRouter = Router();
+const indexRouter = Router();
 const dbController = require("../controllers/dbController");
 
-dbRouter.get("/", dbController.getAllCategories);
+indexRouter.get("/", dbController.getAllCategories);
 
-module.exports = dbRouter;
+module.exports = indexRouter;

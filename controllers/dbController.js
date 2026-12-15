@@ -9,6 +9,10 @@ const CustomNotFoundError = require("../errors/CustomNotFoundError");
 
 // ]
 
+function capitalise(word) {
+    return word.charAt(0).toUpperCase() + word.slice(1);
+}
+
 async function getAllCategories(req, res) {
     const categories = await db.getAllCategories();
     res.render("index", {
@@ -18,6 +22,26 @@ async function getAllCategories(req, res) {
     });
 };
 
+async function getCategory(req, res, next) {
+    let { categoryName } = req.params;
+    categoryName = capitalise(categoryName);
+
+    const categoryId = await db.getCategoryId(categoryName);
+
+    if (!categoryId) {
+        return next(new CustomNotFoundError("Category not found!"))
+    }
+
+    const items = await db.getCategoryItems(categoryId.id);
+
+    res.render("category", {
+        title: categoryName,
+        links: links,
+        items: items,
+    })
+}
+
 module.exports = {
     getAllCategories,
+    getCategory,
 }

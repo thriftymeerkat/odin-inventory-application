@@ -3,6 +3,7 @@
 const express = require("express");
 const app = express();
 const indexRouter = require("./routes/indexRouter");
+const categoryRouter = require("./routes/categoryRouter");
 const links = require("./links/links");
 const CustomNotFoundError = require("./errors/CustomNotFoundError");
 const path = require("node:path");
@@ -24,8 +25,9 @@ app.use((req, res, next) => {
     next();
 });
 
-// Connecting indexRouter to / URL path
+// Connecting routers to paths
 app.use("/", indexRouter);
+app.use("/", categoryRouter);
 
 // Handling requests for pages that don't exist
 app.use((req, res, next) => {
@@ -43,7 +45,7 @@ app.use((err, req, res, next) => {
 });
 
 // Railway configuration
-const PORT = process.env.port || 3000;
+const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, "0.0.0.0", (error) => {
     // This is important!
