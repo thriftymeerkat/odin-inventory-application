@@ -9,7 +9,12 @@
 <body>
     <%- include('navbar', { links: links }) %>
     <main>
-        <p>Hello, world!</p>
+        <h1><%= title %></h1>
+        <ul>
+        <% categories.forEach((category) => { %>
+            <%- include ('categories', { category }) %>
+        <% }); %>
+        </ul>
     </main>
     <%- include('footer') %>
 </body>
