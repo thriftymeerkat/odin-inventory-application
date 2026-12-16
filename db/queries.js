@@ -17,8 +17,44 @@ async function getCategoryItems(id) {
     return rows;
 }
 
+async function getAllWrestlers() {
+    const { rows } = await pool.query("SELECT name FROM wrestler ORDER BY name");
+    return rows;
+}
+
+async function getAllPromotions() {
+    const { rows } = await pool.query("SELECT name FROM promotion ORDER BY name");
+    return rows;
+}
+
+async function getAllConditions() {
+    const { rows } = await pool.query("SELECT name FROM condition ORDER BY id");
+    return rows;
+}
+
+async function insertItem(name, description, category, wrestler, autographed, promotion, condition, stock, price) {
+  await pool.query(`
+    INSERT INTO items (name, description, category_id, wrestler_id, autographed, promotion_id, condition_id, stock, price)
+    VALUES (
+      $1,
+      $2,
+      (SELECT id FROM category WHERE slug = $3),
+      (SELECT id FROM wrestler WHERE name = $4),
+      $5,
+      (SELECT id FROM promotion WHERE name = $6),
+      (SELECT id FROM condition WHERE name = $7),
+      $8,
+      $9
+    )
+  `, [name, description, category, wrestler, autographed, promotion, condition, stock, price]);
+}
+
 module.exports = {
     getAllCategories,
     getCategory,
     getCategoryItems,
+    getAllWrestlers,
+    getAllPromotions,
+    getAllConditions,
+    insertItem
 }

@@ -1,16 +1,35 @@
 // controllers/dbController.js
 
 const links = require("../links/links");
+const { getCategories } = require("../cache/categories");
+const { getWrestlers } = require("../cache/wrestlers");
+const { getPromotions } = require("../cache/promotions");
+const { getConditions } = require("../cache/conditions");
 const { body, validationResult, matchedData} = require("express-validator");
 const db = require("../db/queries");
 const CustomNotFoundError = require("../errors/CustomNotFoundError");
 
-// const validateMessage = [
-
-// ]
+const validateItem = [
+    body("name").trim()
+        .isLength({ min: 1, max: 255 }).withMessage("Name must be between 1 and 255 characters."),
+    body("description").trim()
+        .isLength({ min: 0, max: 1000 }).withMessage("Description must be at most 1,000 characters."),
+    body("category")
+        .notEmpty().withMessage("Please select a category").bail().custom(value => getCategories().some(category => category.slug === value)).withMessage("Please select a valid category."),
+    body("wrestler")
+        .optional({ values: "falsy" }).custom(value => getWrestlers().some(wrestler => wrestler.name === value)).withMessage("Please select a wrestler."),
+    body("promotion")
+        .optional({ values: "falsy" }).custom(value => getPromotions().some(promotion => promotion.name === value)).withMessage("Please select a valid promotion."),
+    body("condition")
+        .notEmpty().withMessage("Please select a condition.").bail().custom(value => getConditions().some(condition => condition.name === value)).withMessage("Please select a valid condition."),
+    body("stock")
+        .isInt({ min: 1 }).withMessage("Stock must be at least 1."),
+    body("price")
+        .optional({ values: "falsy" }).isFloat({ min: 0.00 }).withMessage("Price must be at least 0.01.").isFloat({ decimal_digits: '1,2' }).withMessage("Price must be at most 2 decimal places."),
+];
 
 async function getAllCategories(req, res) {
-    const categories = await db.getAllCategories();
+    const categories = getCategories();
     res.render("index", {
         title: "Categories",
         links: links,
@@ -55,9 +74,18 @@ async function createGet(req, res) {
 };
 
 async function createItemGet(req, res) {
+    const categories = getCategories();
+    const wrestlers = getWrestlers();
+    const promotions = getPromotions();
+    const conditions = getConditions();
     res.render("newItem", {
         title: "New Item",
         links: links,
+        categories: categories,
+        wrestlers: wrestlers,
+        promotions: promotions,
+        conditions: conditions,
+        errors: [],
     });
 }
 
@@ -68,10 +96,47 @@ async function createCategoryGet(req, res) {
     });
 }
 
+const createItemPost = [
+    validateItem,
+    async (req, res) => {
+        const errors = validationResult(req);
+
+        if (!errors.isEmpty()) {
+            const categories = getCategories();
+            const wrestlers = getWrestlers();
+            const promotions = getPromotions();
+            const conditions = getConditions();
+
+            return res.status(400).render("newItem", {
+                title: "New Item",
+                links: links,
+                categories: categories,
+                wrestlers: wrestlers,
+                promotions: promotions,
+                conditions: conditions,
+                errors: errors.array(),
+            });
+        }
+
+        const data = matchedData(req);
+        const { name, description, category, wrestler, promotion, condition } = data;
+        console.log(category);
+        const autographed = data.autographed === 'true';
+        const stock = parseInt(data.stock);
+        let price = parseFloat(data.price);
+        if (isNaN(price)) price = 0.00;
+
+        await db.insertItem(name, description, category, wrestler, autographed, promotion, condition, stock, price);
+
+        res.redirect("/");
+    }
+]
+
 module.exports = {
     getAllCategories,
     getCategoryItems,
     createGet,
     createItemGet,
     createCategoryGet,
+    createItemPost,
 }

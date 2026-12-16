@@ -1,0 +1,67 @@
+<form method="POST" action="/new/item">
+    <div>
+        <label for="name">Name <span class="required" aria-hidden="true">*</span></label>
+        <p id="name-hint" class="hidden">Maximum 255 characters.</p>
+        <input type="text" id="name" name="name" maxlength="255" required aria-describedby="name-hint">
+    </div>
+    <div>
+        <label for="description">Description</span></label>
+        <p id="description-hint" class="hidden">Maximum 1000 characters.</p>
+        <textarea id="description" name="description" rows="8" maxlength="1000" aria-describedby="description-hint"></textarea>
+    </div>
+    <div>
+        <label for="category">Category: </label>
+        <select name="category" id="category">
+            <option value="" selected disabled>Select a category</option>
+        <% categories.forEach((category) => { %>
+            <option value="<%= category.slug %>"><%= category.name %></option>
+        <% }); %>
+        </select>
+        <span class="required" aria-hidden="true">*</span>
+    </div>
+    <div>
+        <label for="wrestler">Wrestler: </label>
+        <select name="wrestler" id="wrestler">
+            <option value="" selected>-</option>
+        <% wrestlers.forEach((wrestler) => { %>
+            <option value="<%= wrestler.name %>"><%= wrestler.name %></option>
+        <% }); %>
+        </select>
+    </div>
+    <div>
+        <label for="autographed">Autographed: </label>
+        <input type="checkbox" id="autographed" name="autographed" value="true">
+    </div>
+    <div>
+        <label for="promotion">Promotion: </label>
+        <select name="promotion" id="promotion">
+            <option value="" selected>-</option>
+        <% promotions.forEach((promotion) => { %>
+            <option value="<%= promotion.name %>"><%= promotion.name %></option>
+        <% }); %>
+        </select>
+    </div>
+    <div>
+        <label for="condition">Condition: </label>
+        <select name="condition" id="condition">
+            <option value="" selected disabled>-</option>
+        <% conditions.forEach((condition) => { %>
+            <option value="<%= condition.name %>"><%= condition.name %></option>
+        <% }); %>
+        </select>
+        <span class="required" aria-hidden="true">*</span>
+    </div>
+    <div>
+        <label for="stock">Stock: </label>
+        <p id="stock-hint" class="hidden">Stock must be at least 1.</p>
+        <input type="number" id="stock" name="stock" value="1" min="1" aria-describedby="stock-hint"/>
+        <span class="required" aria-hidden="true">*</span>
+    </div>
+    <div>
+        <label for="price">Price: </label>
+        <input type="number" id="price" name="price" min="0" step="0.01" inputmode="decimal"/>
+    </div>
+    <div>
+        <button type="submit" value="Submit">Submit</button>
+    </div>
+</form>
