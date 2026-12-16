@@ -32,10 +32,46 @@ async function getCategoryItems(req, res, next) {;
         title: category.name,
         links: links,
         items: items,
-    })
+    });
+};
+
+async function createGet(req, res) {
+    const forms = [
+        {
+            name: "Item",
+            slug: "item",
+        },
+        {
+            name: "Category",
+            slug: "category",
+        }
+    ]
+
+    res.render("new", {
+        title: "New",
+        links: links,
+        forms: forms,
+    });
+};
+
+async function createItemGet(req, res) {
+    res.render("newItem", {
+        title: "New Item",
+        links: links,
+    });
+}
+
+async function createCategoryGet(req, res) {
+    res.render("newCategory", {
+        title: "New Category",
+        links: links,
+    });
 }
 
 module.exports = {
     getAllCategories,
     getCategoryItems,
+    createGet,
+    createItemGet,
+    createCategoryGet,
 }

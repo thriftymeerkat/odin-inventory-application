@@ -1,0 +1,29 @@
+<!-- index.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Odin Project - Inventory Application</title>
+</head>
+<body>
+    <%- include('navbar', { links: links }) %>
+    <main>
+        <h1><%= title %></h1>
+        <ul>
+            <% forms.forEach((form) => { %>
+            <li>
+                <a href="/new/<%= form.slug %>"aria-label="open new <%= form.name %> form">
+                <header aria-labelledby="<%= form.name %>-form">
+                <h2 id="<%= form.name %>-form">
+                    <%= form.name %>
+                </h2>
+                </header>
+                </a>
+            </li>
+            <% }); %>
+        </ul>
+    </main>
+    <%- include('footer') %>
+</body>
+</html>

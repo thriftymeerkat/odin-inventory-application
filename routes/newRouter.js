@@ -1,0 +1,10 @@
+// routes/newRouter.js
+const { Router } = require("express");
+const newRouter = Router();
+const dbController = require("../controllers/dbController");
+
+newRouter.get("/new", dbController.createGet);
+newRouter.get("/new/item", dbController.createItemGet);
+newRouter.get("/new/category", dbController.createCategoryGet);
+
+module.exports = newRouter;
