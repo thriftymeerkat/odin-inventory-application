@@ -3,6 +3,6 @@ const { Router } = require("express");
 const categoryRouter = Router();
 const dbController = require("../controllers/dbController");
 
-categoryRouter.get("/category/:categoryName", dbController.getCategory);
+categoryRouter.get("/category/:categorySlug", dbController.getCategoryItems);
 
 module.exports = categoryRouter;

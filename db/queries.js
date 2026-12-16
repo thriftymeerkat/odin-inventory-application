@@ -3,12 +3,12 @@
 const pool = require("./pool");
 
 async function getAllCategories() {
-    const { rows } = await pool.query("SELECT name FROM category ORDER BY name");
+    const { rows } = await pool.query("SELECT name, slug FROM category ORDER BY name");
     return rows;
 }
 
-async function getCategoryId(name) {
-    const { rows } = await pool.query("SELECT id FROM category WHERE name = $1", [name])
+async function getCategory(slug) {
+    const { rows } = await pool.query("SELECT * FROM category WHERE slug = $1", [slug])
     return rows[0];
 }
 
@@ -19,6 +19,6 @@ async function getCategoryItems(id) {
 
 module.exports = {
     getAllCategories,
-    getCategoryId,
+    getCategory,
     getCategoryItems,
 }

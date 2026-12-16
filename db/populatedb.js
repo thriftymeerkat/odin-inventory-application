@@ -59,17 +59,17 @@ VALUES
     ('Hiroshi Tanahashi'),
     ('Maxwell Jacob Friedman');
 
-INSERT INTO category (name)
+INSERT INTO category (name, slug)
 VALUES
-    ('Masks'),
-    ('Media'),
-    ('Clothes'),
-    ('Toys'),
-    ('Posters'),
-    ('Trading Cards'),
-    ('Belts'),
-    ('Jewellery'),
-    ('Other');
+    ('Masks', 'masks'),
+    ('Media', 'media'),
+    ('Clothes', 'clothes'),
+    ('Toys', 'toys'),
+    ('Posters', 'posters'),
+    ('Trading Cards', 'trading_cards'),
+    ('Belts', 'belts'),
+    ('Jewellery', 'jewellery'),
+    ('Other', 'other');
 
 INSERT INTO items (name, description, category_id, wrestler_id, autographed, promotion_id, condition_id, stock, price)
 VALUES
