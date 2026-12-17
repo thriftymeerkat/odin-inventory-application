@@ -7,13 +7,13 @@ const { Client } = require("pg");
 const SQL = `
 TRUNCATE TABLE
     items,
-    condition,
-    promotion,
-    wrestler,
-    category
+    conditions,
+    promotions,
+    wrestlers,
+    categories
 RESTART IDENTITY CASCADE;
 
-INSERT INTO condition (name)
+INSERT INTO conditions (name)
 VALUES
     ('Brand New'),
     ('Excellent'),
@@ -22,7 +22,7 @@ VALUES
     ('Used'),
     ('Refurbished');
 
-INSERT INTO promotion (name)
+INSERT INTO promotions (name)
 VALUES
     ('WWE'),
     ('AEW'),
@@ -33,7 +33,7 @@ VALUES
     ('ROH'),
     ('Other');
 
-INSERT INTO wrestler (name)
+INSERT INTO wrestlers (name)
 VALUES
     ('Rey Mysterio'),
     ('Mistico'),
@@ -59,7 +59,7 @@ VALUES
     ('Hiroshi Tanahashi'),
     ('Maxwell Jacob Friedman');
 
-INSERT INTO category (name, slug)
+INSERT INTO categories (name, slug)
 VALUES
     ('Masks', 'masks'),
     ('Media', 'media'),
