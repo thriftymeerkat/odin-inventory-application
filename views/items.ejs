@@ -3,19 +3,27 @@
         <h2 id="item-<%= item.item_name.toLowerCase() %>">
             <%= item.item_name %>
         </h2>
-        <picture>
-            <img
-                src="/images/<%= item.id %>.png"
-                alt="image for <%= item.item_name %>"
-                onerror="this.onerror=null; this.src='/images/raphaelsilva-image-2935360_1920.png';"
-            />
-        </picture>
-        <p><%= item.description%></p>
-        <p>Wrestler: <%= item.wrestler_name %></p>
-        <p>Autographed: <%= item.autographed %></p>
-        <p>Promotion: <%= item.promotion_name %></p>
-        <p>Condition: <%= item.condition_name %></p>
-        <p>Quantity: <%= item.stock %></p>
-        <p>£<%= item.price %></p>
     </header>
+    <picture>
+        <img
+            src="/images/<%= item.id %>.png"
+            alt="image for <%= item.item_name %>"
+            onerror="this.onerror=null; this.src='/images/raphaelsilva-image-2935360_1920.png';"
+        />
+    </picture>
+    <p><%= item.description%></p>
+    <p>Wrestler: <%= item.wrestler_name %></p>
+    <p>Autographed:
+        <% if (item.autographed) { %>
+            Yes
+        <% } else { %>
+            No
+        <% } %>
+    </p>
+    <p>Promotion: <%= item.promotion_name %></p>
+    <p>Condition: <%= item.condition_name %></p>
+    <p>Quantity: <%= item.stock %></p>
+    <p>£<%= item.price %></p>
+    <button class="button" aria-label="Edit item <%= item.item_name %>">Edit</button>
+    <button class="button" aria-label="Delete item <%= item.item_name %>">Delete</button>
 </li>
