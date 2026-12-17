@@ -1,7 +1,7 @@
 // controllers/dbController.js
 
 const links = require("../links/links");
-const { getCategories } = require("../cache/categories");
+const { loadCategories, getCategories } = require("../cache/categories");
 const { getWrestlers } = require("../cache/wrestlers");
 const { getPromotions } = require("../cache/promotions");
 const { getConditions } = require("../cache/conditions");
@@ -27,6 +27,18 @@ const validateItem = [
     body("price")
         .optional({ values: "falsy" }).isFloat({ min: 0.00 }).withMessage("Price must be at least 0.01.").isFloat({ decimal_digits: '1,2' }).withMessage("Price must be at most 2 decimal places."),
 ];
+
+const validateCategory = [
+    body("name").trim()
+        .isLength({ min: 1, max: 255 }).withMessage("Name must be between 1 and 255 characters.").bail().custom(value => !getCategories().some(category => category.name.toLowerCase() === value.toLowerCase())).withMessage("Category already exists."),]
+
+function createSlug(word) {
+    return word.replace(/\s+/g, "_").toLowerCase();
+}
+
+function capitaliseWord(word) {
+    return word.replace(/\s+/g, " ").replace(/(^\w|\s\w)(\S*)/g, (_,m1,m2) => m1.toUpperCase()+m2.toLowerCase())
+}
 
 async function getAllCategories(req, res) {
     const categories = getCategories();
@@ -93,6 +105,7 @@ async function createCategoryGet(req, res) {
     res.render("newCategory", {
         title: "New Category",
         links: links,
+        errors: [],
     });
 }
 
@@ -118,9 +131,9 @@ const createItemPost = [
             });
         }
 
+        // Parse form data so it conforms to correct data types
         const data = matchedData(req);
         const { name, description, category, wrestler, promotion, condition } = data;
-        console.log(category);
         const autographed = data.autographed === 'true';
         const stock = parseInt(data.stock);
         let price = parseFloat(data.price);
@@ -132,6 +145,32 @@ const createItemPost = [
     }
 ]
 
+const createCategoryPost = [
+    validateCategory,
+    
+        async (req, res) => {
+        const errors = validationResult(req);
+
+        if (!errors.isEmpty()) {
+            return res.status(400).render("newCategory", {
+                title: "New Category",
+                links: links,
+                errors: errors.array(),
+            });
+        }
+
+        const data = matchedData(req);
+        const { name } = data;
+        const capitalisedName = capitaliseWord(name);
+        const slug = createSlug(name);
+
+        await db.insertCategory(capitalisedName, slug);
+
+        loadCategories();
+        res.redirect("/");
+    }
+]
+
 module.exports = {
     getAllCategories,
     getCategoryItems,
@@ -139,4 +178,5 @@ module.exports = {
     createItemGet,
     createCategoryGet,
     createItemPost,
+    createCategoryPost,
 }

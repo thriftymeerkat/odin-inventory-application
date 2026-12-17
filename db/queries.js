@@ -33,20 +33,30 @@ async function getAllConditions() {
 }
 
 async function insertItem(name, description, category, wrestler, autographed, promotion, condition, stock, price) {
-  await pool.query(`
+    await pool.query(`
     INSERT INTO items (name, description, category_id, wrestler_id, autographed, promotion_id, condition_id, stock, price)
-    VALUES (
-      $1,
-      $2,
-      (SELECT id FROM category WHERE slug = $3),
-      (SELECT id FROM wrestler WHERE name = $4),
-      $5,
-      (SELECT id FROM promotion WHERE name = $6),
-      (SELECT id FROM condition WHERE name = $7),
-      $8,
-      $9
-    )
-  `, [name, description, category, wrestler, autographed, promotion, condition, stock, price]);
+        VALUES (
+            $1,
+            $2,
+            (SELECT id FROM category WHERE slug = $3),
+            (SELECT id FROM wrestler WHERE name = $4),
+            $5,
+            (SELECT id FROM promotion WHERE name = $6),
+            (SELECT id FROM condition WHERE name = $7),
+            $8,
+            $9
+        )
+    `, [name, description, category, wrestler, autographed, promotion, condition, stock, price]);
+}
+
+async function insertCategory(name, slug) {
+    await pool.query(`
+        INSERT INTO category (name, slug)
+        VALUES (
+            $1,
+            $2
+        )
+    `, [name, slug]);
 }
 
 module.exports = {
@@ -56,5 +66,6 @@ module.exports = {
     getAllWrestlers,
     getAllPromotions,
     getAllConditions,
-    insertItem
+    insertItem,
+    insertCategory
 }

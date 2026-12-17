@@ -11,7 +11,7 @@
     <main>
         <h1><%= title %></h1>
         <%- include('newItemForm', { categories, wrestlers, promotions, conditions }) %>
-        <%- include('formItemError', { errors: errors }) %>
+        <%- include('formError', { errors: errors }) %>
     </main>
     <%- include('footer') %>
 </body>

@@ -1,0 +1,10 @@
+<form method="POST" action="/new/category">
+    <div>
+        <label for="name">Name <span class="required" aria-hidden="true">*</span></label>
+        <p id="name-hint" class="hidden">Maximum 255 characters.</p>
+        <input type="text" id="name" name="name" maxlength="255" required aria-describedby="name-hint">
+    </div>
+    <div>
+        <button type="submit" value="Submit">Submit</button>
+    </div>
+</form>

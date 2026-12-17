@@ -54,6 +54,7 @@ app.use((err, req, res, next) => {
 const PORT = process.env.PORT || 3000;
 
 async function startServer() {
+    // Caches database queries into resuable variables to prevent constant querying.
     await loadCategories();
     await loadWrestlers();
     await loadPromotions();

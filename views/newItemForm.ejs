@@ -11,7 +11,7 @@
     </div>
     <div>
         <label for="category">Category: </label>
-        <select name="category" id="category">
+        <select name="category" id="category" required>
             <option value="" selected disabled>Select a category</option>
         <% categories.forEach((category) => { %>
             <option value="<%= category.slug %>"><%= category.name %></option>
@@ -43,7 +43,7 @@
     </div>
     <div>
         <label for="condition">Condition: </label>
-        <select name="condition" id="condition">
+        <select name="condition" id="condition" required>
             <option value="" selected disabled>-</option>
         <% conditions.forEach((condition) => { %>
             <option value="<%= condition.name %>"><%= condition.name %></option>
@@ -54,7 +54,7 @@
     <div>
         <label for="stock">Stock: </label>
         <p id="stock-hint" class="hidden">Stock must be at least 1.</p>
-        <input type="number" id="stock" name="stock" value="1" min="1" aria-describedby="stock-hint"/>
+        <input type="number" id="stock" name="stock" value="1" min="1" required aria-describedby="stock-hint"/>
         <span class="required" aria-hidden="true">*</span>
     </div>
     <div>

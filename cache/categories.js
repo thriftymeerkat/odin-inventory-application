@@ -1,3 +1,5 @@
+// cache/categories.js
+
 const db = require("../db/queries");
 
 let categories = [];

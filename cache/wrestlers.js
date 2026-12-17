@@ -1,3 +1,5 @@
+// cache/wrestlers.js
+
 const db = require("../db/queries");
 
 let wrestlers = [];
