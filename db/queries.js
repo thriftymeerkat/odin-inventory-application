@@ -13,7 +13,22 @@ async function getCategory(slug) {
 }
 
 async function getCategoryItems(id) {
-    const { rows } = await pool.query("SELECT * FROM items WHERE category_id = $1", [id]);
+    const { rows } = await pool.query(`
+        SELECT 
+            items.name AS item_name, 
+            description,
+            wrestler.name AS wrestler_name,
+            autographed,
+            promotion.name AS promotion_name,
+            condition.name AS condition_name,
+            stock,
+            price
+        FROM items 
+        LEFT JOIN wrestler ON items.wrestler_id = wrestler.id
+        LEFT JOIN promotion ON items.promotion_id = promotion.id
+        LEFT JOIN condition ON items.condition_id = condition.id
+        WHERE category_id = $1
+        `, [id]);
     return rows;
 }
 

@@ -1,7 +1,14 @@
 <li>
-    <header aria-labelledby="item-<%= item.name.toLowerCase() %>">
-        <h2 id="item-<%= item.name.toLowerCase() %>">
-            <%= item.name %>
+    <header aria-labelledby="item-<%= item.item_name.toLowerCase() %>">
+        <h2 id="item-<%= item.item_name.toLowerCase() %>">
+            <%= item.item_name %>
         </h2>
+        <p><%= item.description%></p>
+        <p>Wrestler: <%= item.wrestler_name %></p>
+        <p>Autographed: <%= item.autographed %></p>
+        <p>Promotion: <%= item.promotion_name %></p>
+        <p>Condition: <%= item.condition_name %></p>
+        <p>Quantity: <%= item.stock %></p>
+        <p>£<%= item.price %></p>
     </header>
 </li>
