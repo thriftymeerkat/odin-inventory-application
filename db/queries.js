@@ -3,7 +3,7 @@
 const pool = require("./pool");
 
 async function getAllCategories() {
-    const { rows } = await pool.query("SELECT name, slug FROM categories ORDER BY name");
+    const { rows } = await pool.query("SELECT * FROM categories ORDER BY name");
     return rows;
 }
 
@@ -75,6 +75,14 @@ async function insertCategory(name, slug) {
     `, [name, slug]);
 }
 
+async function updateCategory(id, name, slug) {
+    await pool.query(`
+        UPDATE categories
+        SET name = $1, slug = $2
+        WHERE id = $3
+    `, [name, slug, id])
+}
+
 module.exports = {
     getAllCategories,
     getCategory,
@@ -83,5 +91,6 @@ module.exports = {
     getAllPromotions,
     getAllConditions,
     insertItem,
-    insertCategory
+    insertCategory,
+    updateCategory,
 }

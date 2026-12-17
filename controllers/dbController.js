@@ -30,7 +30,14 @@ const validateItem = [
 
 const validateCategory = [
     body("name").trim()
-        .isLength({ min: 1, max: 255 }).withMessage("Name must be between 1 and 255 characters.").bail().custom(value => !getCategories().some(category => category.name.toLowerCase() === value.toLowerCase())).withMessage("Category already exists."),]
+        .isLength({ min: 1, max: 255 }).withMessage("Name must be between 1 and 255 characters.").bail().custom(value => !getCategories().some(category => category.name.toLowerCase() === value.toLowerCase())).withMessage("Category already exists."),
+];
+
+const validateUpdateCategory = [
+    body("name").trim()
+        .isLength({ min: 1, max: 255 }).withMessage("Name must be between 1 and 255 characters.").bail().custom(value => !getCategories().some(category => category.name.toLowerCase() === value.toLowerCase())).withMessage("Category already exists."),
+]
+
 
 function createSlug(word) {
     return word.replace(/\s+/g, "_").toLowerCase();
@@ -61,8 +68,10 @@ async function getCategoryItems(req, res, next) {;
 
     res.render("category", {
         title: category.name,
+        slug: categorySlug,
         links: links,
         items: items,
+        errors: [],
     });
 };
 
@@ -132,8 +141,7 @@ const createItemPost = [
         }
 
         // Parse form data so it conforms to correct data types
-        const data = matchedData(req);
-        const { name, description, category, wrestler, promotion, condition } = data;
+        const { name, description, category, wrestler, promotion, condition } = matchedData(req);
         const autographed = data.autographed === 'true';
         const stock = parseInt(data.stock);
         let price = parseFloat(data.price);
@@ -159,8 +167,7 @@ const createCategoryPost = [
             });
         }
 
-        const data = matchedData(req);
-        const { name } = data;
+        const { name } = matchedData(req);
         const capitalisedName = capitaliseWord(name);
         const slug = createSlug(name);
 
@@ -168,6 +175,43 @@ const createCategoryPost = [
 
         loadCategories();
         res.redirect("/");
+    }
+]
+
+const updateCategory = [
+    validateUpdateCategory,
+
+    async (req, res, next) => {
+        const { categorySlug } = req.params;
+
+        const category = await db.getCategory(categorySlug);
+
+        if (!category) {
+            return next(new CustomNotFoundError("Category not found!"))
+        }
+
+        const errors = validationResult(req);
+
+        if (!errors.isEmpty()) {
+            const items = await db.getCategoryItems(category.id);
+
+            return res.status(400).render("category", {
+                title: category.name,
+                slug: categorySlug,
+                links: links,
+                items: items,
+                errors: errors.array(),
+            });
+        }
+
+        const { name } = matchedData(req);
+        const capitalisedName = capitaliseWord(name);
+        const slug = createSlug(name);
+
+        await db.updateCategory(category.id, capitalisedName, slug);
+
+        loadCategories();
+        res.redirect(`/category/${slug}`);
     }
 ]
 
@@ -179,4 +223,5 @@ module.exports = {
     createCategoryGet,
     createItemPost,
     createCategoryPost,
+    updateCategory,
 }

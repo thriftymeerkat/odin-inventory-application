@@ -1,0 +1,10 @@
+<dialog data-category-buttons="dialog">
+    <h2>Edit Category</h2>
+    <form method="POST" action="/category/<%= slug %>">
+        <label for="name">Name: </label>
+        <p id="name-hint" class="hidden">Maximum 255 characters.</p>
+        <input type="text" id="name" name="name" maxlength="255" aria-describedby="name-hint" placeholder="<%= title %>" value="<%= title %>" required>
+        <button type=submit>Save</button>
+    </form>
+    <button class="button" data-category-buttons="cancel-edit" aria-label="Cancel edit category <%= title %>">Cancel</button>
+</dialog>

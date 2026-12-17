@@ -9,7 +9,7 @@
 <body>
     <%- include('navbar', { links: links }) %>
     <main>
-        <h1><%= title %></h1>
+        <h1><%= title %></h1> 
         <%- include('newItemForm', { categories, wrestlers, promotions, conditions }) %>
         <%- include('formError', { errors: errors }) %>
     </main>
