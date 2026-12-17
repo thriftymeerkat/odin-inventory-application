@@ -59,8 +59,6 @@ async function getCategoryItems(req, res, next) {;
 
     const items = await db.getCategoryItems(category.id);
 
-    console.log(items);
-
     res.render("category", {
         title: category.name,
         links: links,

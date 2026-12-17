@@ -14,7 +14,8 @@ async function getCategory(slug) {
 
 async function getCategoryItems(id) {
     const { rows } = await pool.query(`
-        SELECT 
+        SELECT
+            items.id AS id,
             items.name AS item_name, 
             description,
             wrestler.name AS wrestler_name,
