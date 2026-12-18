@@ -6,10 +6,6 @@ const indexRouter = require("./routes/indexRouter");
 const categoryRouter = require("./routes/categoryRouter");
 const newRouter = require("./routes/newRouter");
 const links = require("./links/links");
-const { loadCategories } = require("./cache/categories");
-const { loadWrestlers } = require("./cache/wrestlers");
-const { loadPromotions } = require("./cache/promotions");
-const { loadConditions } = require("./cache/conditions");
 const CustomNotFoundError = require("./errors/CustomNotFoundError");
 const path = require("node:path");
 
@@ -53,22 +49,12 @@ app.use((err, req, res, next) => {
 // Railway configuration
 const PORT = process.env.PORT || 3000;
 
-async function startServer() {
-    // Caches database queries into resuable variables to prevent constant querying.
-    await loadCategories();
-    await loadWrestlers();
-    await loadPromotions();
-    await loadConditions();
-
-    app.listen(PORT, "0.0.0.0", (error) => {
-        // This is important!
-        // Without this, any startup errors will silently fail
-        // instead of giving you a helpful error messsage.
-        if (error) {
-            throw error;
-        }
-        console.log(`Express app - listeninng on port ${PORT}!`);
-    });
-}
-
-startServer();
+app.listen(PORT, "0.0.0.0", (error) => {
+    // This is important!
+    // Without this, any startup errors will silently fail
+    // instead of giving you a helpful error messsage.
+    if (error) {
+        throw error;
+    }
+    console.log(`Express app - listeninng on port ${PORT}!`);
+});

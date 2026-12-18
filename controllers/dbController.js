@@ -1,10 +1,6 @@
 // controllers/dbController.js
 
 const links = require("../links/links");
-const { loadCategories, getCategories } = require("../cache/categories");
-const { getWrestlers } = require("../cache/wrestlers");
-const { getPromotions } = require("../cache/promotions");
-const { getConditions } = require("../cache/conditions");
 const { body, validationResult, matchedData} = require("express-validator");
 const db = require("../db/queries");
 const CustomNotFoundError = require("../errors/CustomNotFoundError");
@@ -14,14 +10,13 @@ const validateItem = [
         .isLength({ min: 1, max: 255 }).withMessage("Name must be between 1 and 255 characters."),
     body("description").trim()
         .isLength({ min: 0, max: 1000 }).withMessage("Description must be at most 1,000 characters."),
-    body("category")
-        .notEmpty().withMessage("Please select a category").bail().custom(value => getCategories().some(category => category.slug === value)).withMessage("Please select a valid category."),
+    body("category").custom(async category => isValidCategory(category)).withMessage("Please select a valid category."),
     body("wrestler")
-        .optional({ values: "falsy" }).custom(value => getWrestlers().some(wrestler => wrestler.name === value)).withMessage("Please select a wrestler."),
+        .optional({ values: "falsy" }).custom(async wrestler => isValidWrestler(wrestler)).withMessage("Please select a valid wrestler."),
     body("promotion")
-        .optional({ values: "falsy" }).custom(value => getPromotions().some(promotion => promotion.name === value)).withMessage("Please select a valid promotion."),
+        .optional({ values: "falsy" }).custom(async promotion => isValidPromotion(promotion)).withMessage("Please select a valid promotion."),
     body("condition")
-        .notEmpty().withMessage("Please select a condition.").bail().custom(value => getConditions().some(condition => condition.name === value)).withMessage("Please select a valid condition."),
+        .notEmpty().withMessage("Please select a condition.").bail().custom(async condition => isValidCondition(condition)).withMessage("Please select a valid condition."),
     body("stock")
         .isInt({ min: 1 }).withMessage("Stock must be at least 1."),
     body("price")
@@ -30,14 +25,48 @@ const validateItem = [
 
 const validateCategory = [
     body("name").trim()
-        .isLength({ min: 1, max: 255 }).withMessage("Name must be between 1 and 255 characters.").bail().custom(value => !getCategories().some(category => category.name.toLowerCase() === value.toLowerCase())).withMessage("Category already exists."),
+        .isLength({ min: 1, max: 255 }).withMessage("Name must be between 1 and 255 characters.").bail().custom(async category => isCategoryNameTaken(category)).withMessage("Category already exists."),
 ];
 
-const validateUpdateCategory = [
-    body("name").trim()
-        .isLength({ min: 1, max: 255 }).withMessage("Name must be between 1 and 255 characters.").bail().custom(value => !getCategories().some(category => category.name.toLowerCase() === value.toLowerCase())).withMessage("Category already exists."),
-]
+async function isValidCategory(category) {
+    const result = await db.getCategoryByName(category);
+    if (!result) {
+        throw new Error("Invalid Category.");
+    }
+    return true;
+}
 
+async function isValidWrestler(wrestler) {
+    const result = await db.getWrestlerByName(wrestler);
+    if (!result) {
+        throw new Error("Invalid Wrestler.");
+    }
+    return true;
+}
+
+async function isValidPromotion(promotion) {
+    const result = await db.getPromotionByName(promotion);
+    if (!result) {
+        throw new Error("Invalid Promotion.");
+    }
+    return true;
+}
+
+async function isValidCondition(condition) {
+    const result = await db.getConditionByName(condition);
+    if (!result) {
+        throw new Error("Invalid Condition.");
+    }
+    return true;
+}
+
+async function isCategoryNameTaken(category) {
+    const result = await db.getCategoryByName(category);
+    if (result) {
+        throw new Error("Category already exists.");
+    }
+    return true;
+}
 
 function createSlug(word) {
     return word.replace(/\s+/g, "_").toLowerCase();
@@ -48,7 +77,7 @@ function capitaliseWord(word) {
 }
 
 async function getAllCategories(req, res) {
-    const categories = getCategories();
+    const categories = await db.getAllCategories();
     res.render("index", {
         title: "Categories",
         links: links,
@@ -58,7 +87,7 @@ async function getAllCategories(req, res) {
 
 async function getCategoryItems(req, res, next) {;
     const { categorySlug } = req.params;
-    const category = await db.getCategory(categorySlug);
+    const category = await db.getCategoryBySlug(categorySlug);
 
     if (!category) {
         return next(new CustomNotFoundError("Category not found!"))
@@ -95,10 +124,10 @@ async function createGet(req, res) {
 };
 
 async function createItemGet(req, res) {
-    const categories = getCategories();
-    const wrestlers = getWrestlers();
-    const promotions = getPromotions();
-    const conditions = getConditions();
+    const categories = await db.getAllCategories();
+    const wrestlers = await db.getAllWrestlers();
+    const promotions = await db.getAllPromotions();
+    const conditions = await db.getAllConditions();
     res.render("newItem", {
         title: "New Item",
         links: links,
@@ -122,12 +151,11 @@ const createItemPost = [
     validateItem,
     async (req, res) => {
         const errors = validationResult(req);
-
         if (!errors.isEmpty()) {
-            const categories = getCategories();
-            const wrestlers = getWrestlers();
-            const promotions = getPromotions();
-            const conditions = getConditions();
+            const categories = await db.getAllCategories();
+            const wrestlers = await db.getAllWrestlers();
+            const promotions = await db.getAllPromotions();
+            const conditions = await db.getAllConditions();
 
             return res.status(400).render("newItem", {
                 title: "New Item",
@@ -141,15 +169,17 @@ const createItemPost = [
         }
 
         // Parse form data so it conforms to correct data types
-        const { name, description, category, wrestler, promotion, condition } = matchedData(req);
+        const data = matchedData(req);
+        const { name, description, category, wrestler, promotion, condition } = data;
         const autographed = data.autographed === 'true';
         const stock = parseInt(data.stock);
         let price = parseFloat(data.price);
         if (isNaN(price)) price = 0.00;
 
         await db.insertItem(name, description, category, wrestler, autographed, promotion, condition, stock, price);
+        const slug = await db.getCategorySlug(category);
 
-        res.redirect("/");
+        res.redirect(`/category/${slug.slug}`);
     }
 ]
 
@@ -173,18 +203,17 @@ const createCategoryPost = [
 
         await db.insertCategory(capitalisedName, slug);
 
-        loadCategories();
         res.redirect("/");
     }
 ]
 
 const updateCategory = [
-    validateUpdateCategory,
+    validateCategory,
 
     async (req, res, next) => {
         const { categorySlug } = req.params;
 
-        const category = await db.getCategory(categorySlug);
+        const category = await db.getCategoryBySlug(categorySlug);
 
         if (!category) {
             return next(new CustomNotFoundError("Category not found!"))
@@ -210,7 +239,6 @@ const updateCategory = [
 
         await db.updateCategory(category.id, capitalisedName, slug);
 
-        loadCategories();
         res.redirect(`/category/${slug}`);
     }
 ]

@@ -14,7 +14,7 @@
         <select name="category" id="category" required>
             <option value="" selected disabled>Select a category</option>
         <% categories.forEach((category) => { %>
-            <option value="<%= category.slug %>"><%= category.name %></option>
+            <option value="<%= category.name %>"><%= category.name %></option>
         <% }); %>
         </select>
         <span class="required" aria-hidden="true">*</span>
