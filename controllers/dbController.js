@@ -1,16 +1,31 @@
 // controllers/dbController.js
 
+// Imports
 const links = require("../links/links");
+const { isValidCategory,  isValidWrestler, isValidPromotion, isValidCondition, isCategoryNameTaken } = require("./customValidations");
 const { body, validationResult, matchedData} = require("express-validator");
 const db = require("../db/queries");
 const CustomNotFoundError = require("../errors/CustomNotFoundError");
 
+
+// Helper functions
+function createSlug(word) {
+    return word.replace(/\s+/g, "_").toLowerCase();
+}
+
+function capitaliseWord(word) {
+    return word.replace(/\s+/g, " ").replace(/(^\w|\s\w)(\S*)/g, (_,m1,m2) => m1.toUpperCase()+m2.toLowerCase())
+}
+
+
+// Validations
 const validateItem = [
     body("name").trim()
         .isLength({ min: 1, max: 255 }).withMessage("Name must be between 1 and 255 characters."),
     body("description").trim()
         .isLength({ min: 0, max: 1000 }).withMessage("Description must be at most 1,000 characters."),
-    body("category").custom(async category => isValidCategory(category)).withMessage("Please select a valid category."),
+    body("category")
+        .custom(async category => isValidCategory(category)).withMessage("Please select a valid category."),
     body("wrestler")
         .optional({ values: "falsy" }).custom(async wrestler => isValidWrestler(wrestler)).withMessage("Please select a valid wrestler."),
     body("promotion")
@@ -28,54 +43,13 @@ const validateCategory = [
         .isLength({ min: 1, max: 255 }).withMessage("Name must be between 1 and 255 characters.").bail().custom(async category => isCategoryNameTaken(category)).withMessage("Category already exists."),
 ];
 
-async function isValidCategory(category) {
-    const result = await db.getCategoryByName(category);
-    if (!result) {
-        throw new Error("Invalid Category.");
-    }
-    return true;
-}
+const validateDeleteCategory = [
+    body("name").trim()
+        .isLength({ min: 1, max: 255 }).withMessage("Name must be between 1 and 255 characters.").bail().custom(async category => isValidCategory(category)).withMessage("Please select a valid category."),
+]
 
-async function isValidWrestler(wrestler) {
-    const result = await db.getWrestlerByName(wrestler);
-    if (!result) {
-        throw new Error("Invalid Wrestler.");
-    }
-    return true;
-}
 
-async function isValidPromotion(promotion) {
-    const result = await db.getPromotionByName(promotion);
-    if (!result) {
-        throw new Error("Invalid Promotion.");
-    }
-    return true;
-}
-
-async function isValidCondition(condition) {
-    const result = await db.getConditionByName(condition);
-    if (!result) {
-        throw new Error("Invalid Condition.");
-    }
-    return true;
-}
-
-async function isCategoryNameTaken(category) {
-    const result = await db.getCategoryByName(category);
-    if (result) {
-        throw new Error("Category already exists.");
-    }
-    return true;
-}
-
-function createSlug(word) {
-    return word.replace(/\s+/g, "_").toLowerCase();
-}
-
-function capitaliseWord(word) {
-    return word.replace(/\s+/g, " ").replace(/(^\w|\s\w)(\S*)/g, (_,m1,m2) => m1.toUpperCase()+m2.toLowerCase())
-}
-
+// Controllers
 async function getAllCategories(req, res) {
     const categories = await db.getAllCategories();
     res.render("index", {
@@ -243,6 +217,39 @@ const updateCategory = [
     }
 ]
 
+const deleteCategory = [
+    validateDeleteCategory,
+
+        async (req, res, next) => {
+        const { categorySlug } = req.params;
+
+        const category = await db.getCategoryBySlug(categorySlug);
+
+        if (!category) {
+            return next(new CustomNotFoundError("Category not found!"))
+        }
+
+        const errors = validationResult(req);
+
+        if (!errors.isEmpty()) {
+            const items = await db.getCategoryItems(category.id);
+
+            return res.status(400).render("category", {
+                title: category.name,
+                slug: categorySlug,
+                links: links,
+                items: items,
+                errors: errors.array(),
+            });
+        }
+
+        const { name } = matchedData(req);
+        await db.deleteCategory(name);
+
+        res.redirect(`/`);
+    }
+]
+
 module.exports = {
     getAllCategories,
     getCategoryItems,
@@ -252,4 +259,5 @@ module.exports = {
     createItemPost,
     createCategoryPost,
     updateCategory,
+    deleteCategory,
 }

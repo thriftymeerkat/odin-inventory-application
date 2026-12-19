@@ -108,6 +108,13 @@ async function updateCategory(id, name, slug) {
     `, [name, slug, id])
 }
 
+async function deleteCategory(name) {
+    await pool.query(`
+        DELETE FROM categories
+        WHERE LOWER(name) = LOWER($1)
+    `, [name])
+}
+
 module.exports = {
     getAllCategories,
     getCategoryBySlug,
@@ -123,4 +130,5 @@ module.exports = {
     insertItem,
     insertCategory,
     updateCategory,
+    deleteCategory,
 }

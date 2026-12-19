@@ -5,13 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Odin Project - Inventory Application</title>
-    <script src="/showEditCategory.js" defer></script>
+    <script src="/editDeleteCategory.js" defer></script>
 </head>
 <body>
     <%- include('navbar', { links: links }) %>
     <main>
         <h1 class="category-title"><%= title %></h1>
         <%- include('editCategoryDialog', { title }) %>
+        <%- include('deleteCategoryDialog', { title }) %>
         <button class="button" data-category-buttons="edit" aria-label="Edit category <%= title %>">Edit</button>
         <button class="button" data-category-buttons="delete" aria-label="Delete category <%= title %>">Delete</button>
         <ul>
