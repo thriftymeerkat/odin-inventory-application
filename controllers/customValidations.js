@@ -42,10 +42,19 @@ async function isCategoryNameTaken(category) {
     return true;
 }
 
+async function isValidItem(id) {
+    const result = await db.getItemById(id)
+    if (!result) {
+        throw new Error("Invalid item.");
+    }
+    return true;
+}
+
 module.exports = {
     isValidCategory,
     isValidWrestler,
     isValidPromotion,
     isValidCondition,
     isCategoryNameTaken,
+    isValidItem,
 }

@@ -2,7 +2,7 @@
 
 // Imports
 const links = require("../links/links");
-const { isValidCategory,  isValidWrestler, isValidPromotion, isValidCondition, isCategoryNameTaken } = require("./customValidations");
+const { isValidCategory,  isValidWrestler, isValidPromotion, isValidCondition, isCategoryNameTaken, isValidItem } = require("./customValidations");
 const { body, validationResult, matchedData} = require("express-validator");
 const db = require("../db/queries");
 const CustomNotFoundError = require("../errors/CustomNotFoundError");
@@ -53,6 +53,11 @@ const validateCategory = [
 const validateDeleteCategory = [
     body("name").trim()
         .isLength({ min: 1, max: 255 }).withMessage("Name must be between 1 and 255 characters.").bail().custom(async category => isValidCategory(category)).withMessage("Please select a valid category."),
+]
+
+const validateDeleteItem = [
+    body("id").trim()
+        .isInt({ min: 1 }).withMessage("ID must be an integer.").bail().custom(async item => isValidItem(item)).withMessage("Please select a valid item."),
 ]
 
 // Controllers
@@ -129,6 +134,7 @@ async function createCategoryGet(req, res) {
 
 const createItemPost = [
     validateItem,
+
     async (req, res) => {
         const errors = validationResult(req);
         if (!errors.isEmpty()) {
@@ -222,7 +228,7 @@ const updateCategory = [
 const deleteCategory = [
     validateDeleteCategory,
 
-        async (req, res, next) => {
+    async (req, res, next) => {
         const { categorySlug } = req.params;
 
         const category = await db.getCategoryBySlug(categorySlug);
@@ -279,6 +285,7 @@ async function getEditItem(req, res, next) {
 
 const editItemPost = [
     validateItem,
+
     async (req, res) => {
         const errors = validationResult(req);
         if (!errors.isEmpty()) {
@@ -310,6 +317,39 @@ const editItemPost = [
     }
 ]
 
+const deleteItemPost = [
+    validateDeleteItem,
+
+    async (req, res, next) => {
+        const { itemId } = req.params;
+        const result = await db.getCategorySlugViaItemId(itemId);
+        const categorySlug = result.slug;
+        const category = await db.getCategoryBySlug(categorySlug);
+
+        if (!category) {
+            return next(new CustomNotFoundError("Category not found!"))
+        }
+
+        const errors = validationResult(req);
+
+        if (!errors.isEmpty()) {
+            const items = await db.getCategoryItems(category.id);
+
+            return res.status(400).render("category", {
+                title: category.name,
+                slug: itemId,
+                links: links,
+                items: items,
+                errors: errors.array(),
+            });
+        }
+
+        const { id } = matchedData(req);
+        await db.deleteItem(id);
+        res.redirect(`/category/${categorySlug}`);
+    }
+]
+
 module.exports = {
     getAllCategories,
     getCategoryItems,
@@ -322,4 +362,5 @@ module.exports = {
     deleteCategory,
     getEditItem,
     editItemPost,
+    deleteItemPost,
 }

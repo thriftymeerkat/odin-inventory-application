@@ -154,6 +154,28 @@ async function updateItem(id, name, description, category, wrestler, autographed
     `, [name, description, category, wrestler, autographed, promotion, condition, stock, price, id]);
 }
 
+async function getItemById(id) {
+    const { rows } = await pool.query(`SELECT * FROM items WHERE id = $1`, [id])
+    return rows[0];
+}
+
+async function getCategorySlugViaItemId(id) {
+    const { rows } = await pool.query(`
+        SELECT categories.slug
+        FROM items
+        LEFT JOIN categories ON items.category_id = categories.id
+        WHERE items.id = $1
+    `, [id]);
+    return rows[0];
+}
+
+async function deleteItem(id) {
+    await pool.query(`
+        DELETE FROM items
+        WHERE id = $1
+    `, [id])
+}
+
 module.exports = {
     getAllCategories,
     getCategoryBySlug,
@@ -172,4 +194,7 @@ module.exports = {
     deleteCategory,
     getItembyIdForEdit,
     updateItem,
+    getItemById,
+    getCategorySlugViaItemId,
+    deleteItem,
 }
