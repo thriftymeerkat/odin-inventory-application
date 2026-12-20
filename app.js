@@ -5,6 +5,7 @@ const app = express();
 const indexRouter = require("./routes/indexRouter");
 const categoryRouter = require("./routes/categoryRouter");
 const newRouter = require("./routes/newRouter");
+const itemRouter = require("./routes/itemRouter");
 const links = require("./links/links");
 const CustomNotFoundError = require("./errors/CustomNotFoundError");
 const path = require("node:path");
@@ -30,6 +31,7 @@ app.use((req, res, next) => {
 app.use("/", indexRouter);
 app.use("/", categoryRouter);
 app.use("/", newRouter);
+app.use("/", itemRouter);
 
 // Handling requests for pages that don't exist
 app.use((req, res, next) => {

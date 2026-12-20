@@ -17,6 +17,6 @@
     <p>Condition: <%= item.condition_name %></p>
     <p>Quantity: <%= item.stock %></p>
     <p>£<%= item.price %></p>
-    <button class="button" aria-label="Edit item <%= item.item_name %>">Edit</button>
-    <button class="button" aria-label="Delete item <%= item.item_name %>">Delete</button>
+    <a href="/edit/item/<%= item.id %>" class="button" aria-label="Edit item <%= item.item_name %>">Edit</a>
+    <button class="button" aria-label="Delete item <%= item.item_name %>" data-category-buttons="delete-item-<%= item.id %>">Delete</button>
 </li>

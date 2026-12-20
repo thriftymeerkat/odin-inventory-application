@@ -7,7 +7,6 @@ const { body, validationResult, matchedData} = require("express-validator");
 const db = require("../db/queries");
 const CustomNotFoundError = require("../errors/CustomNotFoundError");
 
-
 // Helper functions
 function createSlug(word) {
     return word.replace(/\s+/g, "_").toLowerCase();
@@ -17,6 +16,14 @@ function capitaliseWord(word) {
     return word.replace(/\s+/g, " ").replace(/(^\w|\s\w)(\S*)/g, (_,m1,m2) => m1.toUpperCase()+m2.toLowerCase())
 }
 
+function parseItemData(data) {
+    const { name, description, category, wrestler, promotion, condition } = data;
+    const autographed = data.autographed === 'true';
+    const stock = parseInt(data.stock);
+    let price = parseFloat(data.price);
+    if (isNaN(price)) price = 0.00;
+    return { name, description, category, wrestler, autographed, promotion, condition, stock, price };
+}
 
 // Validations
 const validateItem = [
@@ -47,7 +54,6 @@ const validateDeleteCategory = [
     body("name").trim()
         .isLength({ min: 1, max: 255 }).withMessage("Name must be between 1 and 255 characters.").bail().custom(async category => isValidCategory(category)).withMessage("Please select a valid category."),
 ]
-
 
 // Controllers
 async function getAllCategories(req, res) {
@@ -143,14 +149,10 @@ const createItemPost = [
         }
 
         // Parse form data so it conforms to correct data types
-        const data = matchedData(req);
-        const { name, description, category, wrestler, promotion, condition } = data;
-        const autographed = data.autographed === 'true';
-        const stock = parseInt(data.stock);
-        let price = parseFloat(data.price);
-        if (isNaN(price)) price = 0.00;
+        const { name, description, category, wrestler, autographed, promotion, condition, stock, price } = parseItemData(matchedData(req));
 
         await db.insertItem(name, description, category, wrestler, autographed, promotion, condition, stock, price);
+
         const slug = await db.getCategorySlug(category);
 
         res.redirect(`/category/${slug.slug}`);
@@ -250,6 +252,64 @@ const deleteCategory = [
     }
 ]
 
+async function getEditItem(req, res, next) {
+    const { itemId } = req.params;
+
+    const item = await db.getItembyIdForEdit(itemId);
+
+    if (!item) {
+        return next(new CustomNotFoundError("Item not found!"))
+    }
+
+    const categories = await db.getAllCategories();
+    const wrestlers = await db.getAllWrestlers();
+    const promotions = await db.getAllPromotions();
+    const conditions = await db.getAllConditions();
+    res.render("editItem", {
+        title: "Edit Item",
+        links: links,
+        item: item,
+        categories: categories,
+        wrestlers: wrestlers,
+        promotions: promotions,
+        conditions: conditions,
+        errors: [],
+    });
+}
+
+const editItemPost = [
+    validateItem,
+    async (req, res) => {
+        const errors = validationResult(req);
+        if (!errors.isEmpty()) {
+            const categories = await db.getAllCategories();
+            const wrestlers = await db.getAllWrestlers();
+            const promotions = await db.getAllPromotions();
+            const conditions = await db.getAllConditions();
+
+            return res.status(400).render("editItem", {
+                title: "Edit Item",
+                links: links,
+                categories: categories,
+                wrestlers: wrestlers,
+                promotions: promotions,
+                conditions: conditions,
+                errors: errors.array(),
+            });
+        }
+
+        const { itemId } = req.params;
+
+        const { name, description, category, wrestler, autographed, promotion, condition, stock, price } = parseItemData(matchedData(req));
+
+        await db.updateItem(itemId, name, description, category, wrestler, autographed, promotion, condition, stock, price);
+
+        const slug = await db.getCategorySlug(category);
+
+        res.redirect(`/category/${slug.slug}`);
+    }
+]
+
 module.exports = {
     getAllCategories,
     getCategoryItems,
@@ -260,4 +320,6 @@ module.exports = {
     createCategoryPost,
     updateCategory,
     deleteCategory,
+    getEditItem,
+    editItemPost,
 }
