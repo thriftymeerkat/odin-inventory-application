@@ -1,5 +1,13 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
 :root {
+    --jewel: hsl(151.3, 77.4%, 24.3%);
     --jade: hsl(151.6, 82.2%, 35.3%);
+    --white: hsl(0, 0%, 100%);
+    --shark: hsl(0, 0%, 11%);
+    --mercury: hsl(0, 0%, 88.6%);
+    --roboto: "Roboto", Arial, Helvetica, sans-serif;
+    
 }
 
 *,
@@ -10,8 +18,159 @@
     box-sizing: border-box;
 }
 
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+}
+
 nav {
-    background-color: var(--jade);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--jewel);
+    font-family: var(--roboto);
+}
+
+nav,
+nav a {
+    text-decoration: none;
+    text-align: center;
+}
+
+nav a:hover {
+    cursor: pointer;
+}
+
+.nav-home-link {
+    font-weight: bold;
+    padding: 1rem;
+    font-size: 1.25rem;
+    letter-spacing: 1px;
+}
+
+.nav-home-link a {
+    color: rgba(255,255,255,1);
+}
+
+.nav-links-ul {
+    display: flex;
+    list-style: none;
+    text-align: center;
+}
+
+.nav-links-ul > li {
+    padding: 1rem;
+}
+
+.nav-link {
+    position: relative;
+    color: rgba(255,255,255,0.75);
+}
+
+.nav-link:hover,
+.nav-link:focus {
+    color: rgba(255,255,255,1);
+}
+
+.nav-link::after {
+    content: '';
+    height: 2px;
+    width: 100%;
+    background-color: rgba(255,255,255,1);
+    position: absolute;
+    left: 0;
+    bottom: -.5rem;
+    opacity: 0;
+    transition: opacity 200ms;
+    pointer-events: none;
+}
+
+.nav-link:hover::after,
+.nav-link:focus::after {
+    opacity: 1;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+    font-family: var(--roboto);
+    padding: 1rem;
+    gap: 1rem;
+}
+
+footer {
+    display: flex;
+    justify-content: center;
+    padding: 1rem;
+    background-color: var(--shark);
+    color: var(--white);
+}
+
+footer > p,
+footer > p > a {
+    font-family: var(--roboto);
+    text-decoration: none;
+    color: var(--white);
+    font-weight: normal;
+    display: flex;
+    align-items: center;
+}
+
+footer > p > a:hover {
+    text-decoration: underline;
+}
+
+footer svg {
+    width: 2rem;
+    height: auto;
+    fill: var(--jade);
+}
+
+.github-username {
+    padding-right: 0.25rem;
+}
+
+.categories-ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    /* gap: 32px; */
+    width: 100%;
+    margin: 0 auto;
+    list-style: none;
+    gap: 1rem;
+}
+
+.categories-ul > li {
+    border-radius: 8px;
+    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+}
+
+.categories-ul > li a {
+    display: block;
+    padding: 1rem;
+    border: 2px solid var(--mercury);
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--shark);
+    font-size: 0.75rem;
+    transition:
+        border 100ms ease;
+}
+
+.categories-ul > li a:hover {
+    border-color: var(--jade);
+    text-decoration: underline;
+
+}
+
+h1 {
+    font-family: var(--roboto);
+    letter-spacing: 1px;
 }
 
 /* @media only screen and (min-width: 768px) {
