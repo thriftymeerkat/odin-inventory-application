@@ -293,6 +293,10 @@ dialog > div {
 
 .dialog-box-btn-container {
     padding-top: 1rem;
+}
+
+.dialog-box-btn-container,
+.delete-dialog-box-btn-container {
     justify-content: space-evenly;
 }
 
@@ -307,7 +311,7 @@ input[type="text"] {
     font-family: var(--roboto);
 }
 
-.save-btn,
+.confirm-btn,
 .cancel-btn {
     font-family: var(--roboto);
     padding: 0.5rem 1rem;
@@ -316,13 +320,13 @@ input[type="text"] {
     font-weight: bold;
 }
 
-.save-btn {
+.confirm-btn {
     border: 2px solid var(--jade);
     background-color: var(--jade);
     color: var(--white);
 }
 
-.save-btn:hover {
+.confirm-btn:hover {
     border: 2px solid var(--jadeDarker);
     background-color: var(--jadeDarker);
 }
@@ -336,7 +340,7 @@ input[type="text"] {
     background-color: var(--jadeAlpha);
 }
 
-.save-btn:active,
+.confirm-btn:active,
 .cancel-btn:active {
     scale: 0.95;
 }
