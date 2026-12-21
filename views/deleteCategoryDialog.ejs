@@ -5,7 +5,7 @@
         <form method="POST" action="/category/<%= slug %>/delete">
             <input type="hidden" name="name" value="<%= title %>" required>
             <div class="dialog-box-row delete-dialog-box-btn-container">
-                <button class="cancel-btn" data-category-buttons="cancel-delete" aria-label="Cancel delete category <%= title %>">Cancel</button>
+                <span class="cancel-btn" data-category-buttons="cancel-delete" aria-label="Cancel delete category <%= title %>">Cancel</span>
                 <button class="confirm-btn" type=submit>Delete</button>
             </div>
         </form>
