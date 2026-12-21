@@ -291,12 +291,14 @@ dialog > div {
     gap: 1rem;
 }
 
-.dialog-box-btn-container {
+.dialog-box-btn-container,
+.delete-item-dialog-box-btn-container {
     padding-top: 1rem;
 }
 
 .dialog-box-btn-container,
-.delete-dialog-box-btn-container {
+.delete-dialog-box-btn-container,
+.delete-item-dialog-box-btn-container {
     justify-content: space-evenly;
 }
 
@@ -343,6 +345,10 @@ input[type="text"] {
 .confirm-btn:active,
 .cancel-btn:active {
     scale: 0.95;
+}
+
+.delete-item-name {
+    font-weight: bold;
 }
 
 /* @media only screen and (min-width: 768px) {

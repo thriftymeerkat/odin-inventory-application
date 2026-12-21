@@ -4,9 +4,11 @@
         <p>Are you sure?</p>
         <form method="POST" action="/item/<%= id %>/delete">
             <input type="hidden" name="id" value="<%= id %>" required>
-            <p>Delete <%= name %>?</p>
-            <button type=submit>Delete</button>
+            <p>Delete <span class="delete-item-name"><%= name %></span>?</p>
+            <div class="dialog-box-row delete-item-dialog-box-btn-container">
+                <button class="cancel-btn" data-cancel-delete-item=<%= item.id %> aria-label="Cancel delete category <%= name %>">Cancel</button>
+                <button class="confirm-btn" type=submit>Delete</button>
+            </div>
         </form>
-        <button class="button" data-cancel-delete-item=<%= item.id %> aria-label="Cancel delete category <%= name %>">Cancel</button>
     </div>
 </dialog>
