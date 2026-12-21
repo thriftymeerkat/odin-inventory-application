@@ -35,7 +35,6 @@ app.use("/item", itemRouter);
 
 // Handling requests for pages that don't exist
 app.use((req, res, next) => {
-    console.log("404:", req.method, req.originalUrl); // add this
     next(new CustomNotFoundError("Page not found!"));
 })
 
