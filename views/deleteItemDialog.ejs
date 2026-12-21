@@ -1,6 +1,6 @@
 <dialog data-item-<%= id %>-buttons="delete">
     <h2>Delete Item</h2>
-    <form method="POST" action="/delete/item/<%= id %>">
+    <form method="POST" action="/item/<%= id %>/delete">
         <input type="hidden" name="id" value="<%= id %>" required>
         <p>Delete <%= name %>?</p>
         <button type=submit>Delete</button>

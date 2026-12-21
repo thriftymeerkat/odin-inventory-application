@@ -3,8 +3,8 @@
 const express = require("express");
 const app = express();
 const indexRouter = require("./routes/indexRouter");
-const categoryRouter = require("./routes/categoryRouter");
 const newRouter = require("./routes/newRouter");
+const categoryRouter = require("./routes/categoryRouter");
 const itemRouter = require("./routes/itemRouter");
 const links = require("./links/links");
 const CustomNotFoundError = require("./errors/CustomNotFoundError");
@@ -29,12 +29,13 @@ app.use((req, res, next) => {
 
 // Connecting routers to paths
 app.use("/", indexRouter);
-app.use("/", categoryRouter);
-app.use("/", newRouter);
-app.use("/", itemRouter);
+app.use("/new", newRouter);
+app.use("/category", categoryRouter);
+app.use("/item", itemRouter);
 
 // Handling requests for pages that don't exist
 app.use((req, res, next) => {
+    console.log("404:", req.method, req.originalUrl); // add this
     next(new CustomNotFoundError("Page not found!"));
 })
 
