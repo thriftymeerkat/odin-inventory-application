@@ -101,6 +101,7 @@ main {
     font-family: var(--roboto);
     padding: 1rem;
     gap: 1rem;
+    box-shadow: inset rgba(99, 99, 99, 0.4) 0px 4px 16px 0px;
 }
 
 footer {
