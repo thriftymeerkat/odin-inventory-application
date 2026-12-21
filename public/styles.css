@@ -3,11 +3,13 @@
 :root {
     --jewel: hsl(151.3, 77.4%, 24.3%);
     --jade: hsl(151.6, 82.2%, 35.3%);
+    --jadeDarker: hsl(151.6, 82.2%, 25.3%);
+    --jadeAlpha: hsla(151.6, 82.2%, 35.3%, 0.25);
     --white: hsl(0, 0%, 100%);
     --shark: hsl(0, 0%, 11%);
     --mercury: hsl(0, 0%, 88.6%);
     --roboto: "Roboto", Arial, Helvetica, sans-serif;
-    
+    --border-radius: 8px;
 }
 
 *,
@@ -23,12 +25,26 @@ button {
     background: none;
 }
 
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+
 body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
     margin: 0;
 }
+
 
 nav {
     display: flex;
@@ -153,7 +169,7 @@ footer svg {
 
 .categories-ul > li,
 .items-ul > li {
-    border-radius: 8px;
+    border-radius: var(--border-radius);
     box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
 }
 
@@ -161,7 +177,7 @@ footer svg {
     display: block;
     padding: 1rem;
     border: 2px solid var(--mercury);
-    border-radius: 8px;
+    border-radius: var(--border-radius);
     text-decoration: none;
     color: var(--shark);
     font-size: 0.75rem;
@@ -242,6 +258,87 @@ h1 {
     display: flex;
     flex-direction: column;
     gap: 1rem;
+}
+
+dialog::backdrop {
+    backdrop-filter: blur(4px);
+    background: rgba(0, 0, 0, 0.5);
+}
+
+dialog {
+    position: fixed;
+    /* Move it 50% relative to container */
+    top: 50%;
+    left: 50%;
+    /* Move it back 50% relative to self */
+    -webkit-transform: translateX(-50%) translateY(-50%);
+    -moz-transform: translateX(-50%) translateY(-50%);
+    -ms-transform: translateX(-50%) translateY(-50%);
+    transform: translateX(-50%) translateY(-50%);
+    border-radius: var(--border-radius);
+    border: 2px solid var(--jade);
+}
+
+dialog > div {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.dialog-box-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.dialog-box-btn-container {
+    padding-top: 1rem;
+    justify-content: space-evenly;
+}
+
+label[for="name"] {
+    align-content: center;
+}
+
+input[type="text"] {
+    padding: 0.5rem;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--shark);
+    font-family: var(--roboto);
+}
+
+.save-btn,
+.cancel-btn {
+    font-family: var(--roboto);
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    border-radius: var(--border-radius);
+    font-weight: bold;
+}
+
+.save-btn {
+    border: 2px solid var(--jade);
+    background-color: var(--jade);
+    color: var(--white);
+}
+
+.save-btn:hover {
+    border: 2px solid var(--jadeDarker);
+    background-color: var(--jadeDarker);
+}
+
+.cancel-btn {
+    border: 2px solid var(--jade);
+    background-color: var(--white);
+}
+
+.cancel-btn:hover {
+    background-color: var(--jadeAlpha);
+}
+
+.save-btn:active,
+.cancel-btn:active {
+    scale: 0.95;
 }
 
 /* @media only screen and (min-width: 768px) {

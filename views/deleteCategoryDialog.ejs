@@ -1,9 +1,11 @@
 <dialog data-category-buttons="delete-dialog">
-    <h2>Delete Category</h2>
-    <p>Are you sure? This will also delete all items in the category.</p>
-    <form method="POST" action="/category/<%= slug %>/delete">
-        <input type="hidden" name="name" value="<%= title %>" required>
-        <button type=submit>Delete</button>
-    </form>
-    <button class="button" data-category-buttons="cancel-delete" aria-label="Cancel delete category <%= title %>">Cancel</button>
+    <div>
+        <h2>Delete Category</h2>
+        <p>Are you sure? This will also delete all items in the category.</p>
+        <form method="POST" action="/category/<%= slug %>/delete">
+            <input type="hidden" name="name" value="<%= title %>" required>
+            <button type=submit>Delete</button>
+        </form>
+        <button class="button" data-category-buttons="cancel-delete" aria-label="Cancel delete category <%= title %>">Cancel</button>
+    </div>
 </dialog>

@@ -1,10 +1,12 @@
 <dialog data-item-<%= id %>-buttons="delete">
-    <h2>Delete Item</h2>
-    <p>Are you sure?</p>
-    <form method="POST" action="/item/<%= id %>/delete">
-        <input type="hidden" name="id" value="<%= id %>" required>
-        <p>Delete <%= name %>?</p>
-        <button type=submit>Delete</button>
-    </form>
-    <button class="button" data-cancel-delete-item=<%= item.id %> aria-label="Cancel delete category <%= name %>">Cancel</button>
+    <div>
+        <h2>Delete Item</h2>
+        <p>Are you sure?</p>
+        <form method="POST" action="/item/<%= id %>/delete">
+            <input type="hidden" name="id" value="<%= id %>" required>
+            <p>Delete <%= name %>?</p>
+            <button type=submit>Delete</button>
+        </form>
+        <button class="button" data-cancel-delete-item=<%= item.id %> aria-label="Cancel delete category <%= name %>">Cancel</button>
+    </div>
 </dialog>
