@@ -1,9 +1,17 @@
+:root {
+    --jade: hsl(151.6, 82.2%, 35.3%);
+}
+
 *,
 *::before,
 *::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+nav {
+    background-color: var(--jade);
 }
 
 /* @media only screen and (min-width: 768px) {
