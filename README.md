@@ -18,6 +18,13 @@ Full project specs can be found [here](https://www.theodinproject.com/lessons/no
 **New Category Page**
 ![New category form](https://github.com/thriftymeerkat/odin-inventory-application/blob/main/screengrabs/04.png?raw=true)
 
+#### SVG Sources
+
+https://pixabay.com/vectors/image-media-icon-symbol-visual-2935360/
+https://www.svgrepo.com/svg/541607/edit
+https://www.svgrepo.com/svg/541602/delete
+https://www.svgrepo.com/svg/478662/broken-link-1
+
 ---
 
 Live Preview: https://odin-inventory-application-production-ac6dcbb0.up.railway.app/
