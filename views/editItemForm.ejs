@@ -61,11 +61,11 @@
     <div class="form-row">
         <label for="stock">Stock&nbsp;<span class="required" aria-hidden="true">*</span></label>
         <p id="stock-hint" class="hidden">Stock must be at least 1.</p>
-        <input type="number" id="stock" name="stock" value="<%= item.stock %>" min="1" required aria-describedby="stock-hint"/>
+        <input type="number" id="stock" name="stock" value="<%= item.stock %>" min="1" required aria-describedby="stock-hint" placeholder="<%= item.stock %>"/>
     </div>
     <div class="form-row">
         <label for="price">Price</label>
-        <input type="text" id="price" name="price" inputmode="decimal" value="<%= item.price %>"/>
+        <input type="text" id="price" name="price" inputmode="decimal" value="<%= item.price %>" placeholder="<%= item.price %>"/>
     </div>
     <div class="form-row form-btn-row">
         <a href="/category/<%= item.category_slug %>" class="cancel-btn">Cancel</a>

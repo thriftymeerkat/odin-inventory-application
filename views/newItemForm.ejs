@@ -3,12 +3,12 @@
     <div class="form-row">
         <label for="name">Name&nbsp;<span class="required" aria-hidden="true">*</span></label>
         <p id="name-hint" class="hidden">Maximum 255 characters.</p>
-        <input type="text" id="name" name="name" maxlength="255" required aria-describedby="name-hint">
+        <input type="text" id="name" name="name" maxlength="255" required aria-describedby="name-hint" placeholder="Item name...">
     </div>
     <div class="form-row">
         <label for="description">Description</span></label>
         <p id="description-hint" class="hidden">Maximum 1000 characters.</p>
-        <textarea id="description" name="description" rows="8" maxlength="1000" aria-describedby="description-hint"></textarea>
+        <textarea id="description" name="description" rows="8" maxlength="1000" aria-describedby="description-hint" placeholder="Item description..."></textarea>
     </div>
     <div class="form-row">
         <label for="category">Category&nbsp;<span class="required" aria-hidden="true">*</span></label>
@@ -53,7 +53,7 @@
     <div class="form-row">
         <label for="stock">Stock&nbsp;<span class="required" aria-hidden="true">*</span></label>
         <p id="stock-hint" class="hidden">Stock must be at least 1.</p>
-        <input type="number" id="stock" name="stock" value="1" min="1" required aria-describedby="stock-hint"/>
+        <input type="number" id="stock" name="stock" value="1" min="1" required aria-describedby="stock-hint" placeholder="1"/>
     </div>
     <div class="form-row">
         <label for="price">Price</label>
