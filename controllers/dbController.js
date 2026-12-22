@@ -80,6 +80,10 @@ async function getCategoryItems(req, res, next) {;
 
     const items = await db.getCategoryItems(category.id);
 
+    items.forEach(item => {
+        item.price = Number(item.price).toLocaleString();
+    })
+
     res.render("category", {
         title: category.name,
         slug: categorySlug,
