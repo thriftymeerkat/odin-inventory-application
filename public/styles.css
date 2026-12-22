@@ -404,6 +404,7 @@ textarea {
     font-style: italic;
     display: flex;
     width: 100%;
+    padding-bottom: 1rem;
 }
 
 .required {
@@ -488,6 +489,12 @@ input[type="checkbox"]:disabled {
     outline: 2px solid red;
 }
 
+.form-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
 @media only screen and (min-width: 768px) {
     nav {
         flex-direction: row;
@@ -497,5 +504,19 @@ input[type="checkbox"]:disabled {
     .category-btns-container {
         position: absolute;
         right: calc(0% + var(--padding));
+    }
+    
+    .submit-item-btn-row {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .submit-item-btn {
+        width: 50%;
+        flex: none;
+    }
+
+    .form-container {
+        max-width: 750px;
     }
 }
