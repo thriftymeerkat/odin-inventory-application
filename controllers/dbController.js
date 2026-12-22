@@ -18,7 +18,7 @@ function capitaliseWord(word) {
 
 function parseItemData(data) {
     const { name, description, category, wrestler, promotion, condition } = data;
-    const autographed = data.autographed === 'true';
+    const autographed = data.autographed ?? false;
     const stock = parseInt(data.stock);
     let price = parseFloat(data.price);
     if (isNaN(price)) price = 0.00;
@@ -35,6 +35,8 @@ const validateItem = [
         .custom(async category => isValidCategory(category)).withMessage("Please select a valid category."),
     body("wrestler")
         .optional({ values: "falsy" }).custom(async wrestler => isValidWrestler(wrestler)).withMessage("Please select a valid wrestler."),
+    body("autographed")
+        .optional({ values: "falsy" }).isBoolean().toBoolean(),
     body("promotion")
         .optional({ values: "falsy" }).custom(async promotion => isValidPromotion(promotion)).withMessage("Please select a valid promotion."),
     body("condition")
