@@ -165,7 +165,8 @@ footer svg {
 }
 
 .categories-ul,
-.items-ul {
+.items-ul,
+.new-ul {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     width: 100%;
@@ -175,12 +176,14 @@ footer svg {
 }
 
 .categories-ul > li,
-.items-ul > li {
+.items-ul > li
+.new-ul > li {
     border-radius: var(--border-radius);
     box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
 }
 
-.categories-ul > li a {
+.categories-ul > li a,
+.new-ul > li a {
     display: block;
     padding: 1rem;
     border: 2px solid var(--mercury);
@@ -192,7 +195,8 @@ footer svg {
         border 100ms ease;
 }
 
-.categories-ul > li a:hover {
+.categories-ul > li a:hover,
+.new-ul > li a:hover {
     border-color: var(--jade);
     text-decoration: underline;
 }
@@ -305,7 +309,7 @@ dialog > div {
 .dialog-box-btn-container,
 .delete-dialog-box-btn-container,
 .delete-item-dialog-box-btn-container {
-    justify-content: space-evenly;
+    justify-content: center;
 }
 
 label[for="name"],
@@ -412,7 +416,15 @@ form {
 
 .form-btn-row {
     flex-direction: row;
-    justify-content: space-evenly;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.form-btn-row > *,
+.dialog-box-btn-container > *,
+.delete-dialog-box-btn-container > *,
+.delete-item-dialog-box-btn-container > * {
+    flex: 1;
 }
 
 input[type="checkbox"] {

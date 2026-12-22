@@ -8,7 +8,7 @@
     <%- include('navbar', { links: links }) %>
     <main>
         <h1><%= title %></h1>
-        <ul>
+        <ul class="new-ul">
             <% forms.forEach((form) => { %>
             <li>
                 <a href="/new/<%= form.slug %>"aria-label="open new <%= form.name %> form">

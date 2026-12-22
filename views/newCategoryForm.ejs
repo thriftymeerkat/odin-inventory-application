@@ -1,10 +1,11 @@
+<p class="required-text"><span class="required" aria-hidden="true">*&nbsp;</span>= required</p>
 <form method="POST" action="/new/category">
-    <div>
-        <label for="name">Name <span class="required" aria-hidden="true">*</span></label>
+    <div class="form-row">
+        <label for="name">Name&nbsp;<span class="required" aria-hidden="true">*</span></label>
         <p id="name-hint" class="hidden">Maximum 255 characters.</p>
         <input type="text" id="name" name="name" maxlength="255" required aria-describedby="name-hint">
     </div>
-    <div>
-        <button type="submit" value="Submit">Submit</button>
+    <div class="form-row form-btn-row">
+        <button type="submit" value="Submit" class="confirm-btn">Submit</button>
     </div>
 </form>
