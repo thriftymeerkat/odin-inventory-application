@@ -267,7 +267,7 @@ const deleteCategory = [
 async function getEditItem(req, res, next) {
     const { itemId } = req.params;
 
-    if (!Number.isInteger(itemId)) {
+    if (!Number.isInteger(parseInt(itemId))) {
         return next(new CustomNotFoundError("Item not found!"))
     }
 
