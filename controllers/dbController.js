@@ -267,6 +267,10 @@ const deleteCategory = [
 async function getEditItem(req, res, next) {
     const { itemId } = req.params;
 
+    if (!Number.isInteger(itemId)) {
+        return next(new CustomNotFoundError("Item not found!"))
+    }
+
     const item = await db.getItembyIdForEdit(itemId);
 
     if (!item) {

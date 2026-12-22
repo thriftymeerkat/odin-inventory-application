@@ -1,7 +1,10 @@
 <% if (errors.length > 0) { %>
-    <ul class="errors">
-        <% errors.forEach(error => { %>
-            <li><%= error.msg %></li>
-        <% }); %>
-    </ul>
+    <div class="error-summary" tabindex="-1" autofocus aria-labelledby="error-title" role="group">
+        <h2 id="error-title">Form submission errors!</h2>
+        <ul class="errors">
+            <% errors.forEach(error => { %>
+                <li><%= error.msg %></li>
+            <% }); %>
+        </ul>
+    </div>
 <% } %>

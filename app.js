@@ -43,7 +43,7 @@ app.use((err, req, res, next) => {
     console.error(err);
     res.status(err.statusCode || 500).render("404", {
         links: links,
-        title: "Something went wrong!",
+        title: "404!",
         message: err.message,
     });
 });

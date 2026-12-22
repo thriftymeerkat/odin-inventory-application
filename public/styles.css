@@ -495,6 +495,33 @@ input[type="checkbox"]:disabled {
     width: 100%;
 }
 
+.error-summary {
+    text-align: left;
+    width: 100%;
+}
+
+.errors {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    font-size: 1rem;
+    padding-top: 1rem;
+}
+
+.page-not-found-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+}
+
+.page-not-found-container svg {
+    width: 4rem;
+    height: auto;
+    fill: var(--jade);
+}
+
 @media only screen and (min-width: 768px) {
     nav {
         flex-direction: row;
@@ -516,7 +543,8 @@ input[type="checkbox"]:disabled {
         flex: none;
     }
 
-    .form-container {
+    .form-container,
+    .error-summary {
         max-width: 750px;
     }
 }
