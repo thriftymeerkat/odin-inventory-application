@@ -4,6 +4,17 @@ Inventory application project for the Odin Project integrating all of the concep
 
 Full project specs can be found [here](https://www.theodinproject.com/lessons/node-path-nodejs-inventory-application).
 
+#### Screengrabs
+
+**Home Page**
+![Home page](https://github.com/thriftymeerkat/odin-inventory-application/blob/main/screengrabs/01.png?raw=true)
+
+![Category page](https://github.com/thriftymeerkat/odin-inventory-application/blob/main/screengrabs/02.png?raw=true)
+
+![New item form](https://github.com/thriftymeerkat/odin-inventory-application/blob/main/screengrabs/03.png?raw=true)
+
+![New category form](https://github.com/thriftymeerkat/odin-inventory-application/blob/main/screengrabs/04.png?raw=true)
+
 ---
 
 Live Preview: https://odin-inventory-application-production-ac6dcbb0.up.railway.app/
