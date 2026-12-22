@@ -42,7 +42,7 @@ const validateItem = [
     body("stock")
         .isInt({ min: 1 }).withMessage("Stock must be at least 1."),
     body("price")
-        .optional({ values: "falsy" }).isFloat({ min: 0.00 }).withMessage("Price must be at least 0.01.").isFloat({ decimal_digits: '1,2' }).withMessage("Price must be at most 2 decimal places."),
+        .optional({ values: "falsy" }).isFloat({ min: 0.00, max: 99999999.99 }).withMessage("Price must be between 0.01 and 99999999.99.").isFloat({ decimal_digits: '1,2' }).withMessage("Price must be at most 2 decimal places."),
 ];
 
 const validateCategory = [

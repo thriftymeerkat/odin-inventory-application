@@ -12,6 +12,7 @@ function validateName(e) {
 }
 
 function validatePrice(e) {
+    const MAX = 99999999.99;
     let input = e.target.value;
 
     // Allow numbers and decimal points only
@@ -23,6 +24,11 @@ function validatePrice(e) {
 
     if (parts.length > 1) {
         input += '.' + parts.slice(1).join('').substring(0, 2);
+    }
+
+    // Prevent numeric overflow (NUMERIC(10,2))
+    if (Number(input) > MAX ) {
+        input = String(MAX);
     }
 
     e.target.value = input;
