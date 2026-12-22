@@ -25,6 +25,14 @@ button {
     background: none;
 }
 
+input,
+textarea,
+select,
+button {
+    font-family: var(--roboto);
+    font-size: 1rem;
+}
+
 .hidden {
   position: absolute;
   width: 1px;
@@ -44,7 +52,6 @@ body {
     min-height: 100vh;
     margin: 0;
 }
-
 
 nav {
     display: flex;
@@ -275,7 +282,7 @@ dialog {
     -moz-transform: translateX(-50%) translateY(-50%);
     -ms-transform: translateX(-50%) translateY(-50%);
     transform: translateX(-50%) translateY(-50%);
-    border-radius: var(--border-radius);
+    border-radius: calc(var(--border-radius) * 2);
     border: 2px solid var(--jade);
 }
 
@@ -291,8 +298,7 @@ dialog > div {
     gap: 1rem;
 }
 
-.dialog-box-btn-container,
-.delete-item-dialog-box-btn-container {
+.dialog-box-btn-container {
     padding-top: 1rem;
 }
 
@@ -302,15 +308,36 @@ dialog > div {
     justify-content: space-evenly;
 }
 
-label[for="name"] {
+label[for="name"],
+label[for="description"],
+label[for="category"],
+label[for="wrestler"],
+label[for="promotion"],
+label[for="condition"],
+label[for="stock"],
+label[for="price"],
+label[for="autographed"] {
     align-content: center;
+    display: flex;
+    font-weight: bold;
+    align-items: center;
 }
 
-input[type="text"] {
-    padding: 0.5rem;
+input[type="text"],
+textarea,
+select[name="category"],
+select[name="wrestler"],
+select[name="promotion"],
+select[name="condition"],
+input[type="number"] {
+    padding: .5rem;
     border-radius: var(--border-radius);
     border: 1px solid var(--shark);
     font-family: var(--roboto);
+}
+
+textarea {
+    resize: vertical;
 }
 
 .confirm-btn,
@@ -321,10 +348,12 @@ input[type="text"] {
     border-radius: var(--border-radius);
     font-weight: bold;
     font-size: 1rem;
+    text-decoration: none;
 }
 
 .confirm-btn {
     border: 2px solid var(--jade);
+    border-radius: 2rem;
     background-color: var(--jade);
     color: var(--white);
 }
@@ -336,7 +365,9 @@ input[type="text"] {
 
 .cancel-btn {
     border: 2px solid var(--jade);
+    border-radius: calc(var(--border-radius) * 4);
     background-color: var(--white);
+    color: var(--shark);
 }
 
 .cancel-btn:hover {
@@ -350,6 +381,87 @@ input[type="text"] {
 
 .delete-item-name {
     font-weight: bold;
+}
+
+.required-text {
+    font-size: .75rem;
+    font-style: italic;
+    display: flex;
+    width: 100%;
+}
+
+.required {
+    color: red;
+}
+
+form {
+    width: 100%;
+}
+
+.form-row {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    padding-bottom: 1rem;
+}
+
+.autographed-row {
+    flex-direction: row;
+    gap: .5rem;
+}
+
+.form-btn-row {
+    flex-direction: row;
+    justify-content: space-evenly;
+}
+
+input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 2px solid var(--mercury);
+    border-radius: 4px;
+    background-color: var(--white);
+    cursor: pointer;
+    display: grid;
+    place-content: center;
+    transition: background-color 150ms ease,
+                border-color 150ms ease;
+}
+
+input[type="checkbox"]:checked {
+    background-color: var(--jade);
+    border-color: var(--jade);
+}
+
+input[type="checkbox"]:checked::before {
+    content: "";
+    width: 0.35rem;
+    height: 0.65rem;
+
+    border: solid var(--white);
+    border-width: 0 2px 2px 0;
+
+    transform: rotate(45deg);
+}
+
+input[type="checkbox"]:hover {
+    border-color: var(--jade);
+}
+
+input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--jade);
+    outline-offset: 3px;
+}
+
+input[type="checkbox"]:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.invalid {
+    outline: 2px solid red;
 }
 
 /* @media only screen and (min-width: 768px) {

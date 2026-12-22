@@ -2,9 +2,9 @@
     <div>
         <h2>Delete Item</h2>
         <p>Are you sure?</p>
+        <p>Delete <span class="delete-item-name"><%= name %></span>?</p>
         <form method="POST" action="/item/<%= id %>/delete">
             <input type="hidden" name="id" value="<%= id %>" required>
-            <p>Delete <span class="delete-item-name"><%= name %></span>?</p>
             <div class="dialog-box-row delete-item-dialog-box-btn-container">
                 <span class="cancel-btn" data-cancel-delete-item=<%= item.id %> aria-label="Cancel delete category <%= name %>">Cancel</span>
                 <button class="confirm-btn" type=submit>Delete</button>
