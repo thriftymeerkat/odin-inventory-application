@@ -9,10 +9,13 @@ Full project specs can be found [here](https://www.theodinproject.com/lessons/no
 **Home Page**
 ![Home page](https://github.com/thriftymeerkat/odin-inventory-application/blob/main/screengrabs/01.png?raw=true)
 
+**Category Page**
 ![Category page](https://github.com/thriftymeerkat/odin-inventory-application/blob/main/screengrabs/02.png?raw=true)
 
+**New Item Page**
 ![New item form](https://github.com/thriftymeerkat/odin-inventory-application/blob/main/screengrabs/03.png?raw=true)
 
+**New Category Page**
 ![New category form](https://github.com/thriftymeerkat/odin-inventory-application/blob/main/screengrabs/04.png?raw=true)
 
 ---
