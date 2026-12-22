@@ -20,7 +20,6 @@ Full project specs can be found [here](https://www.theodinproject.com/lessons/no
 
 #### SVG Sources
 
-- https://pixabay.com/vectors/image-media-icon-symbol-visual-2935360/
 - https://www.svgrepo.com/svg/541607/edit
 - https://www.svgrepo.com/svg/541602/delete
 - https://www.svgrepo.com/svg/478662/broken-link-1
