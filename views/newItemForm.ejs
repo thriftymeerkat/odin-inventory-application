@@ -1,10 +1,10 @@
 <div class="form-container">
-    <p class="required-text"><span class="required" aria-hidden="true">*&nbsp;</span>= required</p>
+    <p class="required-text">Fields marked<span class="required" aria-hidden="true">&nbsp;*&nbsp;</span>are required.</p>
     <form method="POST" action="/new/item">
         <div class="form-row">
             <label for="name">Name&nbsp;<span class="required" aria-hidden="true">*</span></label>
             <p id="name-hint" class="hidden">Maximum 255 characters.</p>
-            <input type="text" id="name" name="name" maxlength="255" required aria-describedby="name-hint" placeholder="Item name...">
+            <input type="text" id="name" name="name" maxlength="255" required aria-describedby="name-hint" placeholder="Item name..." autofocus>
         </div>
         <div class="form-row">
             <label for="description">Description</span></label>
@@ -23,7 +23,7 @@
         <div class="form-row">
             <label for="wrestler">Wrestler: </label>
             <select name="wrestler" id="wrestler">
-                <option value="" selected>-</option>
+                <option value="" selected>None</option>
             <% wrestlers.forEach((wrestler) => { %>
                 <option value="<%= wrestler.name %>"><%= wrestler.name %></option>
             <% }); %>
@@ -36,7 +36,7 @@
         <div class="form-row">
             <label for="promotion">Promotion: </label>
             <select name="promotion" id="promotion">
-                <option value="" selected>-</option>
+                <option value="" selected>None</option>
             <% promotions.forEach((promotion) => { %>
                 <option value="<%= promotion.name %>"><%= promotion.name %></option>
             <% }); %>
@@ -45,7 +45,7 @@
         <div class="form-row">
             <label for="condition">Condition&nbsp;<span class="required" aria-hidden="true">*</span></label>
             <select name="condition" id="condition" required>
-                <option value="" selected disabled>-</option>
+                <option value="" selected disabled>Select a condition</option>
             <% conditions.forEach((condition) => { %>
                 <option value="<%= condition.name %>"><%= condition.name %></option>
             <% }); %>
@@ -57,11 +57,11 @@
             <input type="number" id="stock" name="stock" value="1" min="1" required aria-describedby="stock-hint" placeholder="1"/>
         </div>
         <div class="form-row">
-            <label for="price">Price</label>
+            <label for="price">Price (£)</label>
             <input type="text" id="price" name="price" inputmode="decimal"/>
         </div>
         <div class="form-row form-btn-row submit-item-btn-row">
-            <button type="submit" value="Submit" class="confirm-btn submit-item-btn">Submit</button>
+            <button type="submit" class="confirm-btn submit-item-btn">Add item</button>
         </div>
     </form>
 </div>

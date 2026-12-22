@@ -11,13 +11,9 @@
         <ul class="new-ul">
             <% forms.forEach((form) => { %>
             <li>
-                <a href="/new/<%= form.slug %>"aria-label="open new <%= form.name %> form">
-                <header aria-labelledby="<%= form.name %>-form">
-                <h2 id="<%= form.name %>-form">
-                    <%= form.name %>
+                <h2>
+                    <a href="/new/<%= form.slug %>"aria-label="New <%= form.name %>"><%= form.name %></a>
                 </h2>
-                </header>
-                </a>
             </li>
             <% }); %>
         </ul>

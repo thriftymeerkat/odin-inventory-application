@@ -1,10 +1,10 @@
 <div class="form-container">
-    <p class="required-text"><span class="required" aria-hidden="true">*&nbsp;</span>= required</p>
+    <p class="required-text">Fields marked<span class="required" aria-hidden="true">&nbsp;*&nbsp;</span>are required.</p>
     <form method="POST" action="/item/<%= item.id %>/update">
         <div class="form-row">
             <label for="name">Name&nbsp;<span class="required" aria-hidden="true">*</span></label>
             <p id="name-hint" class="hidden">Maximum 255 characters.</p>
-            <input type="text" id="name" name="name" maxlength="255" required aria-describedby="name-hint" value="<%= item.item_name %>" placeholder="<%= item.item_name %>">
+            <input type="text" id="name" name="name" maxlength="255" required aria-describedby="name-hint" value="<%= item.item_name %>" placeholder="<%= item.item_name %>" autofocus>
         </div>
         <div class="form-row">
             <label for="description">Description</span></label>
@@ -25,7 +25,7 @@
         <div class="form-row">
             <label for="wrestler">Wrestler</label>
             <select name="wrestler" id="wrestler">
-                <option value="" selected>-</option>
+                <option value="" selected>None</option>
             <% wrestlers.forEach((wrestler) => { %>
                 <option value="<%= wrestler.name %>" <%= wrestler.id === item.wrestler_id ? "selected" : "" %>>
                     <%= wrestler.name %>
@@ -40,7 +40,7 @@
         <div class="form-row">
             <label for="promotion">Promotion</label>
             <select name="promotion" id="promotion">
-                <option value="" selected>-</option>
+                <option value="" selected>None</option>
             <% promotions.forEach((promotion) => { %>
                 <option value="<%= promotion.name %>" <%= promotion.id === item.promotion_id ? "selected" : "" %>>
                     <%= promotion.name %>
@@ -51,7 +51,7 @@
         <div class="form-row">
             <label for="condition">Condition&nbsp;<span class="required" aria-hidden="true">*</span></label>
             <select name="condition" id="condition" required>
-                <option value="" selected disabled>-</option>
+                <option value="" selected disabled>Select a condition</option>
             <% conditions.forEach((condition) => { %>
                 <option value="<%= condition.name %>" <%= condition.id === item.condition_id ? "selected" : "" %>>
                     <%= condition.name %>
@@ -65,12 +65,12 @@
             <input type="number" id="stock" name="stock" value="<%= item.stock %>" min="1" required aria-describedby="stock-hint" placeholder="<%= item.stock %>"/>
         </div>
         <div class="form-row">
-            <label for="price">Price</label>
+            <label for="price">Price (£)</label>
             <input type="text" id="price" name="price" inputmode="decimal" value="<%= item.price %>" placeholder="<%= item.price %>"/>
         </div>
         <div class="form-row form-btn-row">
             <a href="/category/<%= item.category_slug %>" class="cancel-btn">Cancel</a>
-            <button type="submit" value="Submit" class="confirm-btn">Save Changes</button>
+            <button type="submit" class="confirm-btn">Save Changes</button>
         </div>
     </form>
 </div>

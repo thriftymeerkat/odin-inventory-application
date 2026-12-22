@@ -1,9 +1,5 @@
 <li>
-    <a href="/category/<%= category.slug %>"aria-label="open <%= category.name %> category">
-        <header aria-labelledby="category-<%= category.name %>">
-            <h2 id="category-<%= category.name %>">
-                <%= category.name %>
-            </h2>
-        </header>
-    </a>
+    <h2>
+        <a href="/category/<%= category.slug %>"><%= category.name %></a>
+    </h2>
 </li>

@@ -195,7 +195,7 @@ footer svg {
     border-radius: var(--border-radius);
     text-decoration: none;
     color: var(--shark);
-    font-size: 0.75rem;
+    font-size: 1rem;
     transition:
         border 100ms ease;
 }

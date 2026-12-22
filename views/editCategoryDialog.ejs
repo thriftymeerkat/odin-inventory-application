@@ -1,14 +1,14 @@
-<dialog data-category-buttons="edit-dialog">
+<dialog data-category-buttons="edit-dialog" aria-labelledby="edit-category-title">
     <div>
-        <h2>Edit Category</h2>
+        <h2 id="edit-category-title">Edit Category</h2>
         <form method="POST" action="/category/<%= slug %>/update">
             <div class="dialog-box-row">
                 <label for="name">Name:</label>
                 <p id="name-hint" class="hidden">Maximum 255 characters.</p>        
-                <input type="text" id="name" name="name" maxlength="255" aria-describedby="name-hint" placeholder="<%= title %>" value="<%= title %>" required>
+                <input type="text" id="name" name="name" maxlength="255" aria-describedby="name-hint" placeholder="<%= title %>" value="<%= title %>" required autofocus>
             </div>
             <div class="dialog-box-row dialog-box-btn-container">
-                <span class="cancel-btn" data-category-buttons="cancel-edit" aria-label="Cancel edit category <%= title %>">Cancel</span>
+                <button type="button" class="cancel-btn" data-category-buttons="cancel-edit" aria-label="Cancel edit category <%= title %>">Cancel</button>
                 <button class="confirm-btn" type=submit>Save</button>
             </div>
         </form>

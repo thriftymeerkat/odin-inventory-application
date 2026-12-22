@@ -1,13 +1,13 @@
 <div class="form-container">
-    <p class="required-text"><span class="required" aria-hidden="true">*&nbsp;</span>= required</p>
+    <p class="required-text">Fields marked<span class="required" aria-hidden="true">&nbsp;*&nbsp;</span>are required.</p>
     <form method="POST" action="/new/category">
         <div class="form-row">
             <label for="name">Name&nbsp;<span class="required" aria-hidden="true">*</span></label>
             <p id="name-hint" class="hidden">Maximum 255 characters.</p>
-            <input type="text" id="name" name="name" maxlength="255" required aria-describedby="name-hint" placeholder="Category name...">
+            <input type="text" id="name" name="name" maxlength="255" required aria-describedby="name-hint" placeholder="Category name..." autofocus>
         </div>
         <div class="form-row form-btn-row submit-item-btn-row">
-            <button type="submit" value="Submit" class="confirm-btn submit-item-btn">Submit</button>
+            <button type="submit" class="confirm-btn submit-item-btn">Add category</button>
         </div>
     </form>
 </div>
