@@ -8,9 +8,11 @@
 <body>
     <%- include('navbar', { links: links }) %>
     <main>
-        <h1><%= title %></h1> 
-        <%- include('newItemForm', { categories, wrestlers, promotions, conditions }) %>
-        <%- include('formError', { errors: errors }) %>
+        <div class="main-contents-small">
+            <h1><%= title %></h1> 
+            <%- include('newItemForm', { categories, wrestlers, promotions, conditions }) %>
+            <%- include('formError', { errors: errors }) %>
+        </div>
     </main>
     <%- include('footer') %>
 </body>

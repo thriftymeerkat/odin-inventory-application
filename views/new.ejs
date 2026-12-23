@@ -7,16 +7,18 @@
 <body>
     <%- include('navbar', { links: links }) %>
     <main>
-        <h1><%= title %></h1>
-        <ul class="new-ul">
-            <% forms.forEach((form) => { %>
-            <li>
-                <h2>
-                    <a href="/new/<%= form.slug %>"aria-label="New <%= form.name %>"><%= form.name %></a>
-                </h2>
-            </li>
-            <% }); %>
-        </ul>
+        <div class="main-contents">
+            <h1><%= title %></h1>
+            <ul class="new-ul">
+                <% forms.forEach((form) => { %>
+                <li>
+                    <h2>
+                        <a href="/new/<%= form.slug %>"aria-label="New <%= form.name %>"><%= form.name %></a>
+                    </h2>
+                </li>
+                <% }); %>
+            </ul>
+        </div>
     </main>
     <%- include('footer') %>
 </body>

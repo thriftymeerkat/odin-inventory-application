@@ -16,16 +16,18 @@
                 <dt class="item-span-bold">Autographed</dt>
                 <dd><%= item.autographed ? 'Yes' : 'No' %></dd>
             </div>
+        </dl>
+        <dl class="item-info-row">
             <div class="item-info-container">
                 <dt class="item-span-bold">Promotion</dt>
                 <dd><%= item.promotion_name || 'None' %></dd>
             </div>
-        </dl>
-        <dl class="item-info-row">
             <div class="item-info-container">
                 <dt class="item-span-bold">Condition</dt>
                 <dd><%= item.condition_name %></dd>
             </div>
+        </dl>
+        <dl class="item-info-row">
             <div class="item-info-container">
                 <dt class="item-span-bold">Quantity</dt>
                 <dd><%= item.stock %></dd>

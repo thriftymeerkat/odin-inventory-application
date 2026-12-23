@@ -10,28 +10,30 @@
 <body>
     <%- include('navbar', { links: links }) %>
     <main>
-        <%- include('editCategoryDialog', { title }) %>
-        <%- include('deleteCategoryDialog', { title }) %>
-        <div class="title-btn-container">
-            <h1 class="category-title"><%= title %></h1>
-            <div class="category-btns-container">
-                <button type="button" title="Edit Category" data-category-buttons="edit" aria-label="Edit category Belts">
-                    <?xml version="1.0" encoding="utf-8"?><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
-                    <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" class="icon" style="vertical-align: middle;;overflow: hidden;" version="1.1" viewBox="0 0 1024 1024"><path d="M512 128a32.896 32.896 0 1 1 0 65.856H248.704a54.848 54.848 0 0 0-54.848 54.848v526.592c0 30.336 24.512 54.848 54.848 54.848h526.592a54.848 54.848 0 0 0 54.848-54.848V512A32.896 32.896 0 1 1 896 512v263.296A120.704 120.704 0 0 1 775.296 896H248.704A120.704 120.704 0 0 1 128 775.296V248.704C128 182.016 182.016 128 248.704 128H512z m281.472 9.344l122.176 122.24a32 32 0 0 1 0.512 44.672L567.104 670.72a32 32 0 0 1-23.168 9.92H404.288a32 32 0 0 1-32-32V526.528a32 32 0 0 1 9.344-22.592l366.592-366.592a32 32 0 0 1 45.248 0z m-22.656 67.904L436.288 539.776v76.928h93.952l318.08-333.952-77.44-77.44z" />
-                    </svg>
-                </button>
-                <button type="button" title="Delete Category" data-category-buttons="delete" aria-label="Delete category Belts">
-                    <?xml version="1.0" encoding="utf-8"?><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
-                    <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" class="icon" style="vertical-align: middle;overflow: hidden;" version="1.1" viewBox="0 0 1024 1024"><path d="M351.616 273.792h-58.368V196.032C293.248 158.464 323.712 128 361.344 128h311.04c37.632 0 68.096 30.464 68.096 68.032v77.76h-58.368V196.032a9.728 9.728 0 0 0-9.728-9.728h-311.04a9.728 9.728 0 0 0-9.728 9.728v77.76z m524.928 38.912a29.184 29.184 0 1 1 0 58.304h-53.824l-40.96 461.184c-3.2 36.096-33.472 63.808-69.76 63.808H321.728c-36.224 0-66.56-27.712-69.76-63.808l-40.96-461.184h-53.76a29.184 29.184 0 1 1 0-58.24h719.36z m-112.32 58.304H269.44l40.576 456a11.648 11.648 0 0 0 11.584 10.688h390.4a11.648 11.648 0 0 0 11.584-10.688l40.576-456zM438.144 439.104a29.184 29.184 0 0 1 30.08 28.16l8.768 272.256a29.184 29.184 0 1 1-58.304 1.92L409.92 469.12a29.184 29.184 0 0 1 28.224-30.08z m157.632 0c16.128 0.64 28.608 14.208 27.968 30.272l-10.688 272.256a29.184 29.184 0 1 1-58.304-2.304l10.752-272.256a29.184 29.184 0 0 1 30.272-27.968z" />
-                    </svg>
-                </button>
+        <div class="main-contents">
+            <%- include('editCategoryDialog', { title }) %>
+            <%- include('deleteCategoryDialog', { title }) %>
+            <div class="title-btn-container">
+                <h1 class="category-title"><%= title %></h1>
+                <div class="category-btns-container">
+                    <button type="button" title="Edit Category" data-category-buttons="edit" aria-label="Edit category Belts">
+                        <?xml version="1.0" encoding="utf-8"?><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                        <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" class="icon" style="vertical-align: middle;;overflow: hidden;" version="1.1" viewBox="0 0 1024 1024"><path d="M512 128a32.896 32.896 0 1 1 0 65.856H248.704a54.848 54.848 0 0 0-54.848 54.848v526.592c0 30.336 24.512 54.848 54.848 54.848h526.592a54.848 54.848 0 0 0 54.848-54.848V512A32.896 32.896 0 1 1 896 512v263.296A120.704 120.704 0 0 1 775.296 896H248.704A120.704 120.704 0 0 1 128 775.296V248.704C128 182.016 182.016 128 248.704 128H512z m281.472 9.344l122.176 122.24a32 32 0 0 1 0.512 44.672L567.104 670.72a32 32 0 0 1-23.168 9.92H404.288a32 32 0 0 1-32-32V526.528a32 32 0 0 1 9.344-22.592l366.592-366.592a32 32 0 0 1 45.248 0z m-22.656 67.904L436.288 539.776v76.928h93.952l318.08-333.952-77.44-77.44z" />
+                        </svg>
+                    </button>
+                    <button type="button" title="Delete Category" data-category-buttons="delete" aria-label="Delete category Belts">
+                        <?xml version="1.0" encoding="utf-8"?><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                        <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" class="icon" style="vertical-align: middle;overflow: hidden;" version="1.1" viewBox="0 0 1024 1024"><path d="M351.616 273.792h-58.368V196.032C293.248 158.464 323.712 128 361.344 128h311.04c37.632 0 68.096 30.464 68.096 68.032v77.76h-58.368V196.032a9.728 9.728 0 0 0-9.728-9.728h-311.04a9.728 9.728 0 0 0-9.728 9.728v77.76z m524.928 38.912a29.184 29.184 0 1 1 0 58.304h-53.824l-40.96 461.184c-3.2 36.096-33.472 63.808-69.76 63.808H321.728c-36.224 0-66.56-27.712-69.76-63.808l-40.96-461.184h-53.76a29.184 29.184 0 1 1 0-58.24h719.36z m-112.32 58.304H269.44l40.576 456a11.648 11.648 0 0 0 11.584 10.688h390.4a11.648 11.648 0 0 0 11.584-10.688l40.576-456zM438.144 439.104a29.184 29.184 0 0 1 30.08 28.16l8.768 272.256a29.184 29.184 0 1 1-58.304 1.92L409.92 469.12a29.184 29.184 0 0 1 28.224-30.08z m157.632 0c16.128 0.64 28.608 14.208 27.968 30.272l-10.688 272.256a29.184 29.184 0 1 1-58.304-2.304l10.752-272.256a29.184 29.184 0 0 1 30.272-27.968z" />
+                        </svg>
+                    </button>
+                </div>
             </div>
+            <ul class="items-ul">
+            <% items.forEach((item) => { %>
+                <%- include ('items', { item }) %>
+            <% }); %>
+            </ul>
         </div>
-        <ul class="items-ul">
-        <% items.forEach((item) => { %>
-            <%- include ('items', { item }) %>
-        <% }); %>
-        </ul>
     </main>
     <%- include('footer') %>
 </body>

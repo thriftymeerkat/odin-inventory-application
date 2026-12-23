@@ -7,12 +7,14 @@
 <body>
     <%- include('navbar', { links: links }) %>
     <main>
-        <h1><%= title %></h1>
-        <ul class="categories-ul">
-        <% categories.forEach((category) => { %>
-            <%- include ('categories', { category }) %>
-        <% }); %>
-        </ul>
+        <div class="main-contents-large">
+            <h1><%= title %></h1>
+            <ul class="categories-ul">
+            <% categories.forEach((category) => { %>
+                <%- include ('categories', { category }) %>
+            <% }); %>
+            </ul>
+        </div>
     </main>
     <%- include('footer') %>
 </body>
