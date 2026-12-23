@@ -283,6 +283,8 @@ h1 {
 .item-btn-container {
     display: flex;
     justify-content: space-evenly;
+    align-items: center;
+    gap: 1rem;
 }
 
 .name-description-container {
@@ -582,5 +584,9 @@ input[type="checkbox"]:disabled {
     .submit-item-btn {
         width: 50%;
         flex: none;
+    }
+
+    .item-info-btn-container {
+        flex-direction: row;
     }
 }
