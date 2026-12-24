@@ -18,6 +18,9 @@ Full project specs can be found [here](https://www.theodinproject.com/lessons/no
 **New Category Page**
 ![New category form](https://github.com/thriftymeerkat/odin-inventory-application/blob/main/screengrabs/04.png?raw=true)
 
+**404 Page**
+![404](https://github.com/thriftymeerkat/odin-inventory-application/blob/main/screengrabs/05.png?raw=true)
+
 #### SVG Sources
 
 - https://www.svgrepo.com/svg/541607/edit
