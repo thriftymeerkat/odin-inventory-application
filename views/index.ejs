@@ -9,11 +9,15 @@
     <main>
         <div class="main-contents-large">
             <h1><%= title %></h1>
-            <ul class="categories-ul">
-            <% categories.forEach((category) => { %>
-                <%- include ('categories', { category }) %>
-            <% }); %>
-            </ul>
+            <% if (categories.length > 0) { %>
+                <ul class="categories-ul">
+                <% categories.forEach((category) => { %>
+                    <%- include ('categories', { category }) %>
+                <% }); %>
+                </ul>
+            <% } else { %>
+                <p>No categories!</p>
+            <% } %>
         </div>
     </main>
     <%- include('footer') %>

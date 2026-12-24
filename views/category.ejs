@@ -28,11 +28,15 @@
                     </button>
                 </div>
             </div>
+            <% if (items.length > 0) { %>
             <ul class="items-ul">
             <% items.forEach((item) => { %>
                 <%- include ('items', { item }) %>
             <% }); %>
             </ul>
+            <% } else { %>
+                <p>No items in category!</p>
+            <% } %>
         </div>
     </main>
     <%- include('footer') %>
